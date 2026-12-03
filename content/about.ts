@@ -4,15 +4,15 @@ import type { Localized, Service } from './types';
 export const about: { intro: Localized } = {
   intro: {
     en: [
-      "Hi, I'm Thach — a Software Engineer who enjoys turning ideas into real-world products.",
-      'I build across the full stack, from user-facing interfaces to backend systems, for both web and mobile applications. I care about creating software that is fast, reliable, and genuinely useful — not just technically sound, but meaningful to the people who use it.',
+      "Hi, I'm Thach, a Software Engineer who enjoys turning ideas into real-world products.",
+      'I build across the full stack, from user-facing interfaces to backend systems, for both web and mobile applications. I care about creating software that is fast, reliable, and genuinely useful, not just technically sound, but meaningful to the people who use it.',
       "I'm also passionate about AI and constantly exploring ways to make it practical. Whether it's integrating AI into products, building intelligent applications, or automating workflows, I enjoy using technology to simplify everyday tasks and create smarter solutions.",
       "Have an idea worth building? Let's make it happen.",
     ].join('\n\n'),
     // DRAFT: Vietnamese translation, Thach to review
     vi: [
-      'Xin chào, mình là Thạch — một Software Engineer thích biến ý tưởng thành những sản phẩm thực tế.',
-      'Mình làm việc trên toàn bộ stack, từ giao diện người dùng đến hệ thống backend, cho cả ứng dụng web và mobile. Mình quan tâm đến việc tạo ra phần mềm nhanh, ổn định và thật sự hữu ích — không chỉ đúng về mặt kỹ thuật, mà còn có ý nghĩa với những người sử dụng nó.',
+      'Xin chào, mình là Thạch, một Software Engineer thích biến ý tưởng thành những sản phẩm thực tế.',
+      'Mình làm việc trên toàn bộ stack, từ giao diện người dùng đến hệ thống backend, cho cả ứng dụng web và mobile. Mình quan tâm đến việc tạo ra phần mềm nhanh, ổn định và thật sự hữu ích, không chỉ đúng về mặt kỹ thuật, mà còn có ý nghĩa với những người sử dụng nó.',
       'Mình cũng đam mê AI và luôn tìm cách đưa AI vào thực tế. Dù là tích hợp AI vào sản phẩm, xây dựng ứng dụng thông minh hay tự động hoá quy trình, mình thích dùng công nghệ để đơn giản hoá công việc hằng ngày và tạo ra những giải pháp thông minh hơn.',
       'Bạn có một ý tưởng đáng để xây dựng? Hãy cùng biến nó thành hiện thực.',
     ].join('\n\n'),

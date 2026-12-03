@@ -38,6 +38,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
+  font-weight: 300; /* reference body text is light (300); nav, chips and pills opt back into 400 */
   line-height: 1.65;
 }
 

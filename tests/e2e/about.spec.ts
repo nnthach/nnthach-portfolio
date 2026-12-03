@@ -6,7 +6,7 @@ test('about intro (no CTA, like the reference), services, skills and ask-ai', as
   await page.goto('/');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('About me');
-  await expect(main.getByText("Hi, I'm Thach — a Software Engineer who enjoys turning ideas into real-world products.")).toBeVisible();
+  await expect(main.getByText("Hi, I'm Thach, a Software Engineer who enjoys turning ideas into real-world products.")).toBeVisible();
   await expect(main.getByText("Have an idea worth building? Let's make it happen.")).toBeVisible();
   await expect(main.getByRole('link', { name: "Let's Work Together" })).toHaveCount(0);
 
@@ -40,11 +40,11 @@ test('resume timeline matches the CV', async ({ page }) => {
   await expect(main.getByText('3.1/4.0')).toBeVisible();
   const companies = main.getByRole('list', { name: 'Experience' }).getByTestId('company');
   await expect(companies).toHaveText(['Tiximax Logistic', 'DuoTech', 'Amazing Tech']);
-  await expect(main.getByRole('list', { name: 'Experience' }).getByTestId('period').first()).toHaveText('May 2026 — Oct 2026 • 6 mo');
+  await expect(main.getByRole('list', { name: 'Experience' }).getByTestId('period').first()).toHaveText('May 2026 → Oct 2026 • 6 mo');
   await expect(main.getByText('Vietnam', { exact: true })).toHaveCount(0);
 });
 
 test('resume in vietnamese formats dates', async ({ page }) => {
   await page.goto('/vi/resume');
-  await expect(page.getByRole('main').getByTestId('period').nth(1)).toHaveText('Tháng 5/2026 — Tháng 10/2026 • 6 tháng');
+  await expect(page.getByRole('main').getByTestId('period').nth(1)).toHaveText('Tháng 5/2026 → Tháng 10/2026 • 6 tháng');
 });

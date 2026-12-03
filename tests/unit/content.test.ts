@@ -8,8 +8,8 @@ import { profile } from '@/content/profile';
 import { projects } from '@/content/projects';
 
 const INTRO = [
-  "Hi, I'm Thach — a Software Engineer who enjoys turning ideas into real-world products.",
-  'I build across the full stack, from user-facing interfaces to backend systems, for both web and mobile applications. I care about creating software that is fast, reliable, and genuinely useful — not just technically sound, but meaningful to the people who use it.',
+  "Hi, I'm Thach, a Software Engineer who enjoys turning ideas into real-world products.",
+  'I build across the full stack, from user-facing interfaces to backend systems, for both web and mobile applications. I care about creating software that is fast, reliable, and genuinely useful, not just technically sound, but meaningful to the people who use it.',
   "I'm also passionate about AI and constantly exploring ways to make it practical. Whether it's integrating AI into products, building intelligent applications, or automating workflows, I enjoy using technology to simplify everyday tasks and create smarter solutions.",
   "Have an idea worth building? Let's make it happen.",
 ].join('\n\n');
@@ -87,4 +87,9 @@ test('buddy verse keeps the team backend out of Thach’s own stack (spec §5.7)
   const p = projects.find((x) => x.slug === 'buddy-verse')!;
   expect(p.stack).not.toContain('dotnet');
   expect(p.teamStack).toEqual(['dotnet', 'mysql']);
+});
+
+test('visible copy uses no dashes as punctuation (owner preference)', () => {
+  const text = JSON.stringify([about, services, skillGroups, experience, education, profile, projects]);
+  expect(text).not.toMatch(/ [—–-] |—/);
 });

@@ -29,7 +29,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <p className="mt-1 text-sm text-muted">{l(project.cardLine, locale)}</p>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {project.stack.slice(0, 4).map((k) => (
-            <li key={k} className="rounded-full bg-card-2 px-2.5 py-0.5 text-xs text-muted">{techRegistry[k].label}</li>
+            <li key={k} className="rounded-full bg-card-2 px-2.5 py-0.5 text-xs font-normal text-muted">{techRegistry[k].label}</li>
           ))}
         </ul>
       </div>

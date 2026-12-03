@@ -16,12 +16,12 @@ test('formatDuration en/vi', () => {
 });
 
 test('formatPeriod en/vi', () => {
-  expect(formatPeriod('2026-05', '2026-10', 'en')).toBe('May 2026 — Oct 2026 • 6 mo');
-  expect(formatPeriod('2026-05', '2026-10', 'vi')).toBe('Tháng 5/2026 — Tháng 10/2026 • 6 tháng');
+  expect(formatPeriod('2026-05', '2026-10', 'en')).toBe('May 2026 → Oct 2026 • 6 mo');
+  expect(formatPeriod('2026-05', '2026-10', 'vi')).toBe('Tháng 5/2026 → Tháng 10/2026 • 6 tháng');
 });
 
 test('formatPeriod open-ended uses Present', () => {
   const now = new Date('2026-12-15');
-  expect(formatPeriod('2026-11', null, 'en', now)).toBe('Nov 2026 — Present • 2 mo');
-  expect(formatPeriod('2026-11', null, 'vi', now)).toBe('Tháng 11/2026 — Hiện tại • 2 tháng');
+  expect(formatPeriod('2026-11', null, 'en', now)).toBe('Nov 2026 → Present • 2 mo');
+  expect(formatPeriod('2026-11', null, 'vi', now)).toBe('Tháng 11/2026 → Hiện tại • 2 tháng');
 });

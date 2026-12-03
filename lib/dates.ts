@@ -26,5 +26,5 @@ export function formatYearMonth(ym: YearMonth, locale: Locale) {
 export function formatPeriod(start: YearMonth, end: YearMonth | null, locale: Locale, now = new Date()) {
   const endYm = (end ?? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`) as YearMonth;
   const endLabel = end ? formatYearMonth(end, locale) : locale === 'vi' ? 'Hiện tại' : 'Present';
-  return `${formatYearMonth(start, locale)} — ${endLabel} • ${formatDuration(monthsInclusive(start, endYm), locale)}`;
+  return `${formatYearMonth(start, locale)} → ${endLabel} • ${formatDuration(monthsInclusive(start, endYm), locale)}`;
 }

@@ -9,7 +9,7 @@ const url = (locale: Locale, path: string) => SITE_URL + (locale === defaultLoca
 
 /** path is locale-free and starts with '/' ('' for the About root). */
 export function pageMetadata({ locale, path, title, description }: { locale: Locale; path: string; title: string; description: string }): Metadata {
-  const fullTitle = `${title} — ${profile.name}`;
+  const fullTitle = `${title} | ${profile.name}`;
   const canonical = url(locale, path);
   // page-level openGraph replaces the inherited one, so the generated image must be listed here
   const image = url(locale, '/opengraph-image');

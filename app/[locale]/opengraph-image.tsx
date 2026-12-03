@@ -6,7 +6,7 @@ import { locales } from '@/i18n/config';
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
-export const alt = `${profile.name} — Software Engineer`;
+export const alt = `${profile.name}, Software Engineer`;
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

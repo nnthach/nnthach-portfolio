@@ -20,7 +20,7 @@ test('home has hreflang and Person json-ld', async ({ page }) => {
   expect(ld.name).toBe('Nguyen Ngoc Thach');
   expect(ld.sameAs).toEqual(expect.arrayContaining(['https://github.com/nnthach', 'https://www.linkedin.com/in/nnthach/']));
   expect(ld.alumniOf.name).toBe('FPT University');
-  await expect(page).toHaveTitle('About — Nguyen Ngoc Thach');
+  await expect(page).toHaveTitle('About | Nguyen Ngoc Thach');
 });
 
 test('og image renders and project pages reference it', async ({ page, request }) => {

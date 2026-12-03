@@ -31,7 +31,7 @@ export function PortfolioGrid({ filter }: { filter: ProjectFilter }) {
       <div role="group" aria-label={t('filters')} className="mb-8 flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <button key={f} type="button" aria-pressed={f === filter} onClick={() => select(f)}
-            className={`relative rounded-full px-4 py-1.5 text-sm transition-colors ${f === filter ? 'text-btn-text' : 'text-muted hover:text-text'}`}>
+            className={`relative rounded-full px-4 py-1.5 text-sm font-normal transition-colors ${f === filter ? 'text-btn-text' : 'text-muted hover:text-text'}`}>
             {f === filter && <motion.span layoutId="filter-pill" aria-hidden className="absolute inset-0 rounded-full bg-btn" transition={{ duration: 0.35, ease: EASE }} />}
             <span className="relative">{t(f)}</span>
           </button>

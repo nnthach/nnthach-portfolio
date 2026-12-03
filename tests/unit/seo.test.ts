@@ -11,7 +11,7 @@ describe('pageMetadata', () => {
   });
   it('sets canonical and title pattern', () => {
     expect(m.alternates?.canonical).toBe(SITE_URL + '/vi/resume');
-    expect(m.title).toBe('Hồ sơ — Nguyen Ngoc Thach');
+    expect(m.title).toBe('Hồ sơ | Nguyen Ngoc Thach');
   });
   it('points og and twitter images at the locale og route', () => {
     expect(m.openGraph?.images).toEqual([{ url: SITE_URL + '/vi/opengraph-image', width: 1200, height: 630 }]);

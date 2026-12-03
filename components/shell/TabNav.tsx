@@ -26,7 +26,7 @@ export function TabNav() {
           return (
             <li key={key} className="relative">
               <Link href={href} aria-current={active ? 'page' : undefined}
-                className={`relative block px-3 py-4 text-sm transition-colors duration-200 md:px-4 md:text-[15px] ${active ? 'text-accent' : 'text-muted hover:text-text'}`}>
+                className={`relative block px-3 py-4 text-sm font-normal transition-colors duration-200 md:px-4 md:text-[15px] ${active ? 'text-accent' : 'text-muted hover:text-text'}`}>
                 {t(key)}
                 {active && <motion.span layoutId="tab-indicator" aria-hidden
                   className="absolute inset-x-3 bottom-2 h-0.5 rounded-full bg-accent md:inset-x-4"

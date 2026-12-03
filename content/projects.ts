@@ -54,7 +54,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ev-battery-swap', order: 3, title: 'EV Battery Swap Management System', type: 'team',
-    period: { en: 'Sep 2025 — Nov 2025', vi: 'Tháng 9/2025 — Tháng 11/2025' },
+    period: { en: 'Sep 2025 → Nov 2025', vi: 'Tháng 9/2025 → Tháng 11/2025' },
     categories: ['web', 'mobile'],
     role: { en: 'Web and mobile frontend developer (Next.js, React Native), working with backend engineers',
       vi: 'Frontend developer web và mobile (Next.js, React Native), phối hợp cùng các kỹ sư backend' },

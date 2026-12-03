@@ -107,7 +107,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/portf
 
 function StackBadge({ k }: { k: TechKey }) {
   return (
-    <li className="flex items-center gap-2 rounded-full border border-line bg-card-2 py-1.5 pl-2.5 pr-3.5 text-[13px]">
+    <li className="flex items-center gap-2 rounded-full border border-line bg-card-2 py-1.5 pl-2.5 pr-3.5 text-[13px] font-normal">
       <Icon icon={techRegistry[k].icon} size={14} className="text-muted" /> {techRegistry[k].label}
     </li>
   );
