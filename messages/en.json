@@ -55,5 +55,19 @@
       "personal": "Personal",
       "team": "Team"
     }
+  },
+  "project": {
+    "back": "All projects",
+    "year": "Year",
+    "role": "Role",
+    "type": "Type",
+    "live": "Live demo",
+    "github": "GitHub",
+    "problem": "Problem",
+    "highlights": "Highlights",
+    "stack": "Tech stack",
+    "rebuilt": "If I rebuilt it",
+    "prev": "Previous project",
+    "next": "Next project"
   }
 }

@@ -55,5 +55,19 @@
       "personal": "Cá nhân",
       "team": "Nhóm"
     }
+  },
+  "project": {
+    "back": "Tất cả dự án",
+    "year": "Năm",
+    "role": "Vai trò",
+    "type": "Loại",
+    "live": "Xem demo",
+    "github": "GitHub",
+    "problem": "Vấn đề",
+    "highlights": "Điểm nổi bật",
+    "stack": "Công nghệ",
+    "rebuilt": "Nếu làm lại",
+    "prev": "Dự án trước",
+    "next": "Dự án tiếp theo"
   }
 }

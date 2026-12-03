@@ -1,3 +1,4 @@
+import { ViewTransition } from 'react';
 import Image from 'next/image';
 import { techRegistry } from '@/content/registry';
 import type { Project } from '@/content/types';
@@ -9,8 +10,8 @@ type Props = { project: Project; typeLabel: string; size?: 'card' | 'hero' };
 export function ProjectCover({ project, typeLabel, size = 'card' }: Props) {
   const hero = size === 'hero';
   return (
-    <div style={{ viewTransitionName: `cover-${project.slug}` }}
-      className="relative aspect-[16/10] overflow-hidden rounded-inner border border-line bg-card-2">
+    <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
+    <div className="relative aspect-[16/10] overflow-hidden rounded-inner border border-line bg-card-2">
       {project.image ? (
         <Image src={project.image} alt="" fill sizes={hero ? '(min-width: 1250px) 860px, 100vw' : '(min-width: 768px) 400px, 100vw'}
           className="cover-img object-cover" priority={hero} />
@@ -27,5 +28,6 @@ export function ProjectCover({ project, typeLabel, size = 'card' }: Props) {
         </div>
       )}
     </div>
+    </ViewTransition>
   );
 }
