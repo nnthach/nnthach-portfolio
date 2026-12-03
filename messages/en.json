@@ -69,5 +69,30 @@
     "rebuilt": "If I rebuilt it",
     "prev": "Previous project",
     "next": "Next project"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Have a project, a role, or an idea? Send me a message and I'll get back to you.",
+    "quick": "Quick contacts",
+    "downloadCv": "Download CV",
+    "formTitle": "Contact Form",
+    "optional": "(optional)",
+    "send": "Send Message",
+    "sending": "Sending…",
+    "sent": "Thanks! Your message is on its way.",
+    "sentText": "I'll reply to your email as soon as I can.",
+    "failed": "Something went wrong and your message wasn't sent. Please email me directly:",
+    "fields": {
+      "name": "Full name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message"
+    },
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "subject": "Subject is too long.",
+      "message": "Please write at least 10 characters."
+    }
   }
 }

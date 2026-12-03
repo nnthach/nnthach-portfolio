@@ -69,5 +69,30 @@
     "rebuilt": "Nếu làm lại",
     "prev": "Dự án trước",
     "next": "Dự án tiếp theo"
+  },
+  "contact": {
+    "title": "Liên hệ",
+    "intro": "Bạn có dự án, vị trí tuyển dụng hay ý tưởng? Hãy gửi tin nhắn, mình sẽ phản hồi sớm.",
+    "quick": "Liên hệ nhanh",
+    "downloadCv": "Tải CV",
+    "formTitle": "Gửi tin nhắn",
+    "optional": "(không bắt buộc)",
+    "send": "Gửi tin nhắn",
+    "sending": "Đang gửi…",
+    "sent": "Cảm ơn bạn! Tin nhắn đã được gửi.",
+    "sentText": "Mình sẽ trả lời qua email của bạn sớm nhất có thể.",
+    "failed": "Có lỗi xảy ra, tin nhắn chưa được gửi. Bạn có thể email trực tiếp cho mình:",
+    "fields": {
+      "name": "Họ và tên",
+      "email": "Email",
+      "subject": "Chủ đề",
+      "message": "Nội dung"
+    },
+    "errors": {
+      "name": "Vui lòng nhập tên.",
+      "email": "Vui lòng nhập email hợp lệ.",
+      "subject": "Chủ đề quá dài.",
+      "message": "Vui lòng viết ít nhất 10 ký tự."
+    }
   }
 }
