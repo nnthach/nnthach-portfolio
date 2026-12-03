@@ -40,5 +40,20 @@
     "downloadCv": "Download CV",
     "gpa": "Cumulative GPA",
     "tech": "Tech"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "projects": "Projects",
+    "filters": "Filter projects",
+    "all": "All",
+    "web": "Web",
+    "mobile": "Mobile",
+    "ai": "AI",
+    "viewProject": "View Project",
+    "type": {
+      "client": "Client",
+      "personal": "Personal",
+      "team": "Team"
+    }
   }
 }

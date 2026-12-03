@@ -40,5 +40,20 @@
     "downloadCv": "Tải CV",
     "gpa": "GPA tích luỹ",
     "tech": "Công nghệ"
+  },
+  "portfolio": {
+    "title": "Dự án",
+    "projects": "Danh sách dự án",
+    "filters": "Lọc dự án",
+    "all": "Tất cả",
+    "web": "Web",
+    "mobile": "Mobile",
+    "ai": "AI",
+    "viewProject": "Xem dự án",
+    "type": {
+      "client": "Khách hàng",
+      "personal": "Cá nhân",
+      "team": "Nhóm"
+    }
   }
 }
