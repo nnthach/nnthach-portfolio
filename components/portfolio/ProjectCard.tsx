@@ -15,7 +15,7 @@ export function ProjectCard({ project }: { project: Project }) {
   const locale = useLocale() as Locale;
   const ref = useCursorGlow<HTMLAnchorElement>();
   return (
-    <Link ref={ref} href={`/projects/${project.slug}`} className="glow-card group block rounded-inner">
+    <Link ref={ref} href={`/projects/${project.slug}`} className="glow-card corner-border group block rounded-card p-2.5">
       <div className="relative">
         <ProjectCover project={project} typeLabel={t(`type.${project.type}`)} />
         <span className="pointer-events-none absolute inset-0 grid place-items-center rounded-inner bg-bg/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -24,7 +24,7 @@ export function ProjectCard({ project }: { project: Project }) {
           </span>
         </span>
       </div>
-      <div className="px-1 pt-4">
+      <div className="px-2 pb-2 pt-4">
         <h3 className="text-base font-semibold transition-colors group-hover:text-accent">{project.title}</h3>
         <p className="mt-1 text-sm text-muted">{l(project.cardLine, locale)}</p>
         <ul className="mt-3 flex flex-wrap gap-1.5">

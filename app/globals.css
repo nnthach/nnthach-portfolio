@@ -116,21 +116,27 @@ h1, h2, h3, h4 {
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-/* Skill chip: 1px border that is only lit at the top-left corner and fades out, like the reference */
-.skill-chip {
+/* 1px border lit only at the top-left corner and fading out, like the reference.
+   The element's background is the border; ::after is the fill 1px inside it. */
+.corner-border {
   position: relative;
   isolation: isolate;
-  border-radius: 999px;
   background: linear-gradient(to bottom right, rgba(125, 211, 252, 0.65) 0%, transparent 55%);
-  transition: transform 0.25s, box-shadow 0.25s;
 }
-.skill-chip::before {
+.corner-border::after {
   content: '';
   position: absolute;
   inset: 1px;
   z-index: -1;
   border-radius: inherit;
-  background: var(--card-2);
+  background: linear-gradient(to bottom right, rgba(125, 211, 252, 0.05), transparent 60%), var(--card-2);
+}
+/* the cursor glow ring sits on the same 1px edge */
+.corner-border.glow-card::before { inset: 0; }
+
+.skill-chip {
+  border-radius: 999px;
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 .skill-chip:hover {
   transform: translateY(-2px);

@@ -43,3 +43,15 @@ test('old /portfolio links redirect to /projects', async ({ page }) => {
   await page.goto('/vi/portfolio');
   await expect(page).toHaveURL((u) => u.pathname === '/vi/projects');
 });
+
+test('project card is one framed box: cover and info share a corner-lit border and fill', async ({ page }) => {
+  await page.goto('/projects');
+  const card = page.getByRole('main').getByRole('link', { name: /Buddy Verse/ }).first();
+  const s = await card.evaluate((el) => {
+    const c = getComputedStyle(el);
+    return { bg: c.backgroundImage, pad: parseFloat(c.paddingTop), fill: getComputedStyle(el, '::after').backgroundColor };
+  });
+  expect(s.bg).toMatch(/^linear-gradient/);
+  expect(s.pad).toBeGreaterThanOrEqual(8);
+  expect(s.fill).not.toBe('rgba(0, 0, 0, 0)');
+});

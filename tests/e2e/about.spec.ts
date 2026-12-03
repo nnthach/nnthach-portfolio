@@ -59,3 +59,10 @@ test('skill chips: brand-coloured logos and a corner-only gradient border', asyn
   expect(await react.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient/);
   expect(await react.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
 });
+
+test('what-I-enjoy cards use the same corner-lit border as the skill chips', async ({ page }) => {
+  await page.goto('/');
+  const card = page.getByRole('list', { name: 'What I enjoy' }).getByRole('listitem').first();
+  expect(await card.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient/);
+  expect(await card.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+});
