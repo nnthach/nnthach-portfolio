@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.skip(({ isMobile }) => isMobile, 'widths are set explicitly');
 
 for (const width of [360, 390, 768, 1024, 1280, 1440]) {
-  for (const path of ['/', '/portfolio']) {
+  for (const path of ['/', '/projects']) {
     test(`${path} has no horizontal overflow at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
@@ -38,7 +38,7 @@ test.describe('without JavaScript', () => {
   });
 
   test('portfolio grid is in the server HTML', async ({ page }) => {
-    await page.goto('/portfolio');
+    await page.goto('/projects');
     await expect(page.getByRole('list', { name: 'Projects' }).getByRole('link')).toHaveCount(4);
   });
 });

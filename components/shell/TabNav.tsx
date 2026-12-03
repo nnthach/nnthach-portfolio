@@ -7,7 +7,7 @@ import { Link, usePathname } from '@/i18n/routing';
 const TABS = [
   { key: 'about', href: '/' },
   { key: 'resume', href: '/resume' },
-  { key: 'portfolio', href: '/portfolio' },
+  { key: 'portfolio', href: '/projects' },
   { key: 'contact', href: '/contact' },
 ] as const;
 

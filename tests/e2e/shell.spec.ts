@@ -22,7 +22,7 @@ test('sidebar shows profile, contacts, clock, links and CV', async ({ page, requ
 test('tab nav switches routes without remounting the sidebar', async ({ page }) => {
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
-  await expect(nav.getByRole('link')).toHaveText(['About', 'Resume', 'Portfolio', 'Contact']);
+  await expect(nav.getByRole('link')).toHaveText(['About', 'Resume', 'Projects', 'Contact']);
   await expect(nav.getByRole('link', { name: 'About' })).toHaveAttribute('aria-current', 'page');
   await page.getByRole('complementary').evaluate((el) => ((el as HTMLElement).dataset.marker = 'kept'));
   await nav.getByRole('link', { name: 'Resume' }).click();

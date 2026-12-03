@@ -20,15 +20,15 @@ export function generateStaticParams() {
   return locales.flatMap((locale) => getProjects().map((p) => ({ locale, slug: p.slug })));
 }
 
-export async function generateMetadata({ params }: PageProps<'/[locale]/portfolio/[slug]'>): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/projects/[slug]'>): Promise<Metadata> {
   const { locale: raw, slug } = await params;
   const locale = raw as Locale;
   const project = getProject(slug);
   if (!project) return {};
-  return pageMetadata({ locale, path: `/portfolio/${slug}`, title: project.title, description: l(project.cardLine, locale) });
+  return pageMetadata({ locale, path: `/projects/${slug}`, title: project.title, description: l(project.cardLine, locale) });
 }
 
-export default async function ProjectPage({ params }: PageProps<'/[locale]/portfolio/[slug]'>) {
+export default async function ProjectPage({ params }: PageProps<'/[locale]/projects/[slug]'>) {
   const { locale: raw, slug } = await params;
   const locale = raw as Locale;
   setRequestLocale(locale);
@@ -40,7 +40,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/portf
 
   return (
     <article>
-      <Link href="/portfolio" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
+      <Link href="/projects" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
         <ArrowLeft size={14} aria-hidden /> {t('back')}
       </Link>
       <ProjectCover project={project} typeLabel={tp(`type.${project.type}`)} size="hero" />
@@ -96,9 +96,9 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/portf
       )}
 
       <nav aria-label={tp('projects')} className="mt-12 flex justify-between gap-4 border-t border-line pt-6 text-sm">
-        {prev ? <Link href={`/portfolio/${prev.slug}`} className="group flex flex-col hover:text-accent">
+        {prev ? <Link href={`/projects/${prev.slug}`} className="group flex flex-col hover:text-accent">
           <span className="flex items-center gap-1 text-muted"><ArrowLeft size={14} aria-hidden />{t('prev')}</span>{prev.title}</Link> : <span />}
-        {next && <Link href={`/portfolio/${next.slug}`} className="group flex flex-col items-end text-right hover:text-accent">
+        {next && <Link href={`/projects/${next.slug}`} className="group flex flex-col items-end text-right hover:text-accent">
           <span className="flex items-center gap-1 text-muted">{t('next')}<ArrowRight size={14} aria-hidden /></span>{next.title}</Link>}
       </nav>
     </article>

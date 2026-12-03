@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/resume', '/portfolio', '/portfolio/buddy-verse', '/contact', '/vi']) {
+for (const path of ['/', '/resume', '/projects', '/projects/buddy-verse', '/contact', '/vi']) {
   test(`no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForTimeout(800); // let entrance animations settle so contrast is measured at rest

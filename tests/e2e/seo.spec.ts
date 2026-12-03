@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('sitemap lists 16 urls', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.match(/<loc>/g)?.length).toBe(16);
-  expect(xml).toContain('/vi/portfolio/artle-bakeshop');
+  expect(xml).toContain('/vi/projects/artle-bakeshop');
 });
 
 test('robots allows all and points to sitemap', async ({ request }) => {
@@ -27,7 +27,7 @@ test('og image renders and project pages reference it', async ({ page, request }
   const res = await request.get('/opengraph-image');
   expect(res.status()).toBe(200);
   expect(res.headers()['content-type']).toContain('image/png');
-  await page.goto('/portfolio/artle-bakeshop');
+  await page.goto('/projects/artle-bakeshop');
   const og = await page.locator('meta[property="og:image"]').first().getAttribute('content');
   expect(og).toBeTruthy();
   expect((await request.get(og!)).status()).toBe(200);

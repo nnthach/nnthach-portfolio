@@ -6,13 +6,13 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { PortfolioGrid, PortfolioGridFromUrl } from '@/components/portfolio/PortfolioGrid';
 
-export async function generateMetadata({ params }: PageProps<'/[locale]/portfolio'>): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/[locale]/projects'>): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: 'meta.portfolio' });
-  return pageMetadata({ locale, path: '/portfolio', title: t('title'), description: t('description') });
+  return pageMetadata({ locale, path: '/projects', title: t('title'), description: t('description') });
 }
 
-export default async function PortfolioPage({ params }: PageProps<'/[locale]/portfolio'>) {
+export default async function PortfolioPage({ params }: PageProps<'/[locale]/projects'>) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('portfolio');

@@ -41,5 +41,5 @@ export function personJsonLd(locale: Locale) {
   };
 }
 
-export const sitePaths = ['', '/resume', '/portfolio', '/contact'];
+export const sitePaths = ['', '/resume', '/projects', '/contact'];
 export const localeUrl = url;

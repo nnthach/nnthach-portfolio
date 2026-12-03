@@ -11,7 +11,7 @@ test('lightbox opens without a scale animation', async ({ page }) => {
 });
 
 test('project cover does not zoom on hover', async ({ page }) => {
-  await page.goto('/portfolio');
+  await page.goto('/projects');
   const card = page.getByRole('list', { name: 'Projects' }).getByRole('link').first();
   await card.hover();
   await page.waitForTimeout(400);
@@ -19,7 +19,7 @@ test('project cover does not zoom on hover', async ({ page }) => {
 });
 
 test('motion components see the reduced-motion preference', async ({ page }) => {
-  await page.goto('/portfolio');
+  await page.goto('/projects');
   await page.getByRole('button', { name: 'Web', exact: true }).click();
   // with MotionConfig reducedMotion="user" the pill swaps instantly instead of sliding a transform
   const pill = page.getByRole('button', { name: 'Web', exact: true }).locator('span[aria-hidden]');

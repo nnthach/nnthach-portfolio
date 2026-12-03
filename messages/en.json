@@ -2,7 +2,7 @@
   "nav": {
     "about": "About",
     "resume": "Resume",
-    "portfolio": "Portfolio",
+    "portfolio": "Projects",
     "contact": "Contact"
   },
   "shell": {
@@ -40,7 +40,7 @@
     "tech": "Tech"
   },
   "portfolio": {
-    "title": "Portfolio",
+    "title": "Projects",
     "projects": "Projects",
     "filters": "Filter projects",
     "all": "All",
@@ -102,7 +102,7 @@
       "description": "Education and work experience of Nguyen Ngoc Thach, Software Engineer."
     },
     "portfolio": {
-      "title": "Portfolio",
+      "title": "Projects",
       "description": "Selected web, mobile and AI projects by Nguyen Ngoc Thach."
     },
     "contact": {
