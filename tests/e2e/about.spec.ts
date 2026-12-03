@@ -35,7 +35,7 @@ test('resume timeline matches the CV', async ({ page }) => {
   await page.goto('/resume');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Resume');
-  await expect(main.getByRole('link', { name: 'Download CV' })).toHaveAttribute('href', '/cv/Nguyen-Ngoc-Thach-CV.pdf');
+  await expect(main.getByRole('link', { name: 'Download CV' })).toHaveCount(0); // CV stays in the sidebar
   await expect(main.getByText('FPT University')).toBeVisible();
   await expect(main.getByText('3.1/4.0')).toBeVisible();
   const companies = main.getByRole('list', { name: 'Experience' }).getByTestId('company');

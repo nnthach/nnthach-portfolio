@@ -1,14 +1,12 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
-import { Briefcase, Download, GraduationCap } from 'lucide-react';
+import { Briefcase, GraduationCap } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { education } from '@/content/education';
 import { experience } from '@/content/experience';
-import { profile } from '@/content/profile';
 import type { Locale } from '@/i18n/config';
 import { formatPeriod, formatYearMonth } from '@/lib/dates';
 import { l } from '@/lib/l10n';
-import { Button } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Timeline, TimelineItem } from '@/components/resume/Timeline';
 
@@ -25,7 +23,6 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
   return (
     <>
       <PageHeader title={t('title')} />
-      <Button href={profile.cvPath} download className="mb-10"><Download size={16} aria-hidden />{t('downloadCv')}</Button>
 
       <Timeline icon={<GraduationCap size={18} aria-hidden />} title={t('education')}>
         {education.map((e) => (
