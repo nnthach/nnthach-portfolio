@@ -22,7 +22,7 @@ function Row({ icon, label, children }: { icon: React.ReactNode; label: string; 
       <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-card-2 text-accent">{icon}</span>
       <div className="min-w-0">
         <p className="text-[11px] uppercase tracking-[0.08em] text-muted">{label}</p>
-        <div className="truncate text-sm text-text">{children}</div>
+        <div className="truncate text-sm text-text desk:text-[13px]">{children}</div>
       </div>
     </li>
   );
@@ -54,10 +54,8 @@ export function ProfileSidebar() {
         <hr className="my-5 border-line" />
         <ul className="grid gap-4 md:max-desk:grid-cols-2">
           <Row icon={<Mail size={16} aria-hidden />} label={t('email')}>
-            <span className="flex items-center gap-2">
-              <a href={`mailto:${profile.email}`} className="truncate hover:text-accent">{profile.email}</a>
-              <CopyButton text={profile.email} label={t('copyEmail')} labelCopied={t('copied')} labelFailed={t('copyFailed')} className="size-6" />
-            </span>
+            <CopyButton text={profile.email} label={`${t('copyEmail')} ${profile.email}`} labelCopied={t('copied')} labelFailed={t('copyFailed')}
+              className="block max-w-full truncate">{profile.email}</CopyButton>
           </Row>
           <Row icon={<Phone size={16} aria-hidden />} label={t('phone')}>
             <a href={profile.phoneHref} className="hover:text-accent">{profile.phone}</a>

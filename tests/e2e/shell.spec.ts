@@ -77,3 +77,17 @@ test('unknown route renders 404 inside the shell', async ({ page }) => {
   await expect(page.getByRole('complementary')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Back to About' })).toBeVisible();
 });
+
+test('sidebar email is fully visible and copies on click', async ({ page, context }, info) => {
+  test.skip(info.project.name !== 'desktop', 'sidebar contacts are collapsed on mobile');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const aside = page.getByRole('complementary');
+  await expect(aside.getByRole('button', { name: 'Copy email', exact: true })).toHaveCount(0);
+  const email = aside.getByRole('button', { name: /nguyenngocthach2301@gmail\.com/ });
+  expect(await email.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await email.click();
+  await expect(page.getByRole('status')).toContainText('Email copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('nguyenngocthach2301@gmail.com');
+});

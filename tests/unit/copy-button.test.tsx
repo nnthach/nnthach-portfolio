@@ -31,3 +31,18 @@ test('shows the email in an error toast when the clipboard write fails', async (
   expect(toast).toHaveTextContent("Couldn't copy. Email:");
   expect(toast).toHaveTextContent(EMAIL);
 });
+
+test('renders its children as the clickable text and copies on click', async () => {
+  const user = userEvent.setup();
+  const write = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
+  render(
+    <ToastProvider>
+      <CopyButton text={EMAIL} label={`Copy email ${EMAIL}`} labelCopied="Email copied" labelFailed="Couldn't copy. Email:">{EMAIL}</CopyButton>
+    </ToastProvider>,
+  );
+  const btn = screen.getByRole('button', { name: `Copy email ${EMAIL}` });
+  expect(btn).toHaveTextContent(EMAIL);
+  await user.click(btn);
+  expect(write).toHaveBeenCalledWith(EMAIL);
+  expect(await screen.findByRole('status')).toHaveTextContent('Email copied');
+});
