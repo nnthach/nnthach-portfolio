@@ -75,7 +75,7 @@ describe('content', () => {
   });
 
   test('education and profile', () => {
-    expect(education[0]).toMatchObject({ school: 'FPT University', gpa: '3.1/4.0', start: '2022-10', end: '2026-10' });
+    expect(education[0]).toMatchObject({ school: 'FPT University', start: '2022-10', end: '2026-10' });
     expect(profile.phoneHref).toBe('tel:+84903532335');
     expect(profile.github).toBe('https://github.com/nnthach');
     expect(profile.linkedin).toBe('https://www.linkedin.com/in/nnthach/');

@@ -38,7 +38,7 @@ export type Experience = {
   bullets: Localized[];
 };
 
-export type Education = { school: string; degree: Localized; start: YearMonth; end: YearMonth; gpa: string };
+export type Education = { school: string; degree: Localized; start: YearMonth; end: YearMonth };
 export type Service = { key: string; icon: LucideIcon; title: Localized; text: Localized };
 export type SkillGroup = { key: string; title: Localized; items: TechKey[] };
 

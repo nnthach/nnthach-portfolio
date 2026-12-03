@@ -30,7 +30,6 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
             <h3 className="font-semibold">{e.school}</h3>
             <p className="text-muted">{l(e.degree, locale)}</p>
             <p data-testid="period" className="text-sm text-accent">{formatYearMonth(e.start, locale)} → {formatYearMonth(e.end, locale)}</p>
-            <p className="text-sm text-muted">{t('gpa')}: <span className="text-text">{e.gpa}</span></p>
           </TimelineItem>
         ))}
       </Timeline>

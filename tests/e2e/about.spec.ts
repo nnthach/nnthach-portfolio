@@ -37,7 +37,7 @@ test('resume timeline matches the CV', async ({ page }) => {
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Resume');
   await expect(main.getByRole('link', { name: 'Download CV' })).toHaveCount(0); // CV stays in the sidebar
   await expect(main.getByText('FPT University')).toBeVisible();
-  await expect(main.getByText('3.1/4.0')).toBeVisible();
+  await expect(main.getByText(/GPA|3\.1\/4\.0/)).toHaveCount(0);
   const companies = main.getByRole('list', { name: 'Experience' }).getByTestId('company');
   await expect(companies).toHaveText(['Tiximax Logistic', 'DuoTech', 'Amazing Tech']);
   await expect(main.getByRole('list', { name: 'Experience' }).getByTestId('period').first()).toHaveText('May 2026 → Oct 2026 • 6 mo');
