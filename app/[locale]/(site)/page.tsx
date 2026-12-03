@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata, personJsonLd } from '@/lib/seo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { about, services } from '@/content/about';
 import { skillGroups } from '@/content/skills';
@@ -10,12 +12,20 @@ import { ServiceCard } from '@/components/about/ServiceCard';
 import { SkillGroup } from '@/components/about/SkillGroup';
 import { AskAIRow } from '@/components/about/AskAIRow';
 
+export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: 'meta.about' });
+  return pageMetadata({ locale, path: '', title: t('title'), description: t('description') });
+}
+
 export default async function AboutPage({ params }: PageProps<'/[locale]'>) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
   const t = await getTranslations('about');
   return (
     <>
+      {/* JSON-LD is our own static data; escape < so it can't close the script tag */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(locale)).replace(/</g, '\\u003c') }} />
       <PageHeader title={t('title')} />
       <div className="max-w-[68ch] space-y-4 text-muted">
         {l(about.intro, locale).split('\n\n').map((p) => <p key={p}>{p}</p>)}

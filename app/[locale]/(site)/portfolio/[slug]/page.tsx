@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -15,6 +17,14 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return locales.flatMap((locale) => getProjects().map((p) => ({ locale, slug: p.slug })));
+}
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/portfolio/[slug]'>): Promise<Metadata> {
+  const { locale: raw, slug } = await params;
+  const locale = raw as Locale;
+  const project = getProject(slug);
+  if (!project) return {};
+  return pageMetadata({ locale, path: `/portfolio/${slug}`, title: project.title, description: l(project.cardLine, locale) });
 }
 
 export default async function ProjectPage({ params }: PageProps<'/[locale]/portfolio/[slug]'>) {

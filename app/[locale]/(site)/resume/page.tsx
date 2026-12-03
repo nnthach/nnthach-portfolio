@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Briefcase, Download, GraduationCap } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { education } from '@/content/education';
@@ -9,6 +11,12 @@ import { l } from '@/lib/l10n';
 import { Button } from '@/components/ui/Button';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Timeline, TimelineItem } from '@/components/resume/Timeline';
+
+export async function generateMetadata({ params }: PageProps<'/[locale]/resume'>): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: 'meta.resume' });
+  return pageMetadata({ locale, path: '/resume', title: t('title'), description: t('description') });
+}
 
 export default async function ResumePage({ params }: PageProps<'/[locale]/resume'>) {
   const locale = (await params).locale as Locale;

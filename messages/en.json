@@ -94,5 +94,23 @@
       "subject": "Subject is too long.",
       "message": "Please write at least 10 characters."
     }
+  },
+  "meta": {
+    "about": {
+      "title": "About",
+      "description": "Nguyen Ngoc Thach is a Software Engineer from Vietnam who builds full-stack web products and integrates AI into real-world apps."
+    },
+    "resume": {
+      "title": "Resume",
+      "description": "Education and work experience of Nguyen Ngoc Thach, Software Engineer."
+    },
+    "portfolio": {
+      "title": "Portfolio",
+      "description": "Selected web, mobile and AI projects by Nguyen Ngoc Thach."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Get in touch with Nguyen Ngoc Thach about a role, a project or an idea."
+    }
   }
 }

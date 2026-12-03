@@ -94,5 +94,23 @@
       "subject": "Chủ đề quá dài.",
       "message": "Vui lòng viết ít nhất 10 ký tự."
     }
+  },
+  "meta": {
+    "about": {
+      "title": "Giới thiệu",
+      "description": "Nguyễn Ngọc Thạch là Software Engineer tại Việt Nam, xây dựng sản phẩm web full-stack và tích hợp AI vào ứng dụng thực tế."
+    },
+    "resume": {
+      "title": "Hồ sơ",
+      "description": "Học vấn và kinh nghiệm làm việc của Nguyễn Ngọc Thạch, Software Engineer."
+    },
+    "portfolio": {
+      "title": "Dự án",
+      "description": "Các dự án web, mobile và AI tiêu biểu của Nguyễn Ngọc Thạch."
+    },
+    "contact": {
+      "title": "Liên hệ",
+      "description": "Liên hệ Nguyễn Ngọc Thạch về cơ hội việc làm, dự án hoặc ý tưởng."
+    }
   }
 }
