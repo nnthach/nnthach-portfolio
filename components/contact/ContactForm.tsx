@@ -92,7 +92,7 @@ export function ContactForm() {
         </p>
       )}
       <div className="sm:col-span-2 flex justify-end">
-        <Button type="submit" disabled={state === 'sending'} className="disabled:opacity-60">
+        <Button type="submit" variant="secondary" disabled={state === 'sending'} className="disabled:opacity-60">
           <Send size={16} aria-hidden />{state === 'sending' ? t('sending') : t('send')}
         </Button>
       </div>
