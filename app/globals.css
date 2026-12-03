@@ -108,3 +108,9 @@ h1, h2, h3, h4 {
 
 .cover-img { transition: transform 300ms var(--ease); }
 .group:hover .cover-img { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation-name: none; }
+  .group:hover .cover-img { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

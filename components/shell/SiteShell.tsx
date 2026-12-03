@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { MotionPrefs } from '@/components/motion/MotionPrefs';
 import { Reveal } from '@/components/motion/Reveal';
 import { ToastProvider } from '@/components/ui/Toast';
 import { ProfileSidebar } from './ProfileSidebar';
@@ -7,6 +8,7 @@ import { TabNav } from './TabNav';
 // The shell persists across routes, so its entrance plays once per page load.
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
+    <MotionPrefs>
     <ToastProvider>
       <div className="mx-auto max-w-[1200px] px-3 pb-28 pt-4 md:px-6 md:pb-12 md:pt-12 desk:flex desk:items-start desk:gap-6">
         <Reveal y={12} className="desk:sticky desk:top-12"><ProfileSidebar /></Reveal>
@@ -21,5 +23,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         </div>
       </div>
     </ToastProvider>
+    </MotionPrefs>
   );
 }
