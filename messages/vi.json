@@ -1,1 +1,28 @@
-{ "nav": { "about": "Giới thiệu", "resume": "Hồ sơ", "portfolio": "Dự án", "contact": "Liên hệ" } }
+{
+  "nav": {
+    "about": "Giới thiệu",
+    "resume": "Hồ sơ",
+    "portfolio": "Dự án",
+    "contact": "Liên hệ"
+  },
+  "shell": {
+    "showContacts": "Hiện liên hệ",
+    "viewPhoto": "Xem ảnh",
+    "closePhoto": "Đóng ảnh",
+    "downloadCv": "Tải CV",
+    "copyEmail": "Sao chép email",
+    "copied": "Đã sao chép email",
+    "copyFailed": "Không sao chép được. Email:",
+    "email": "Email",
+    "phone": "Điện thoại",
+    "location": "Địa điểm",
+    "localTime": "Giờ địa phương",
+    "language": "Ngôn ngữ",
+    "social": "Mạng xã hội"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "text": "Trang bạn tìm không tồn tại.",
+    "back": "Về trang Giới thiệu"
+  }
+}

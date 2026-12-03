@@ -1,1 +1,28 @@
-{ "nav": { "about": "About", "resume": "Resume", "portfolio": "Portfolio", "contact": "Contact" } }
+{
+  "nav": {
+    "about": "About",
+    "resume": "Resume",
+    "portfolio": "Portfolio",
+    "contact": "Contact"
+  },
+  "shell": {
+    "showContacts": "Show contacts",
+    "viewPhoto": "View photo",
+    "closePhoto": "Close photo",
+    "downloadCv": "Download CV",
+    "copyEmail": "Copy email",
+    "copied": "Email copied",
+    "copyFailed": "Couldn't copy. Email:",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "localTime": "Local time",
+    "language": "Language",
+    "social": "Social links"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you're looking for doesn't exist.",
+    "back": "Back to About"
+  }
+}
