@@ -82,3 +82,9 @@ describe('content', () => {
     expect(profile.cvPath).toBe('/cv/Nguyen-Ngoc-Thach-CV.pdf');
   });
 });
+
+test('buddy verse keeps the team backend out of Thach’s own stack (spec §5.7)', () => {
+  const p = projects.find((x) => x.slug === 'buddy-verse')!;
+  expect(p.stack).not.toContain('dotnet');
+  expect(p.teamStack).toEqual(['dotnet', 'mysql']);
+});

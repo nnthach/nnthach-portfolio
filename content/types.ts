@@ -22,6 +22,8 @@ export type Project = {
   problem: Localized;
   highlights: Localized[];
   stack: TechKey[];
+  /** built by teammates, shown under its own label so it isn't read as Thach's work */
+  teamStack?: TechKey[];
   links: { live?: string; github?: string };
   image?: string;
   rebuiltNote?: Localized;

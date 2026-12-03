@@ -95,7 +95,8 @@ export const projects: Project[] = [
       { en: 'Onboarding, profiles, posts, tasks and rewards leaderboard, membership payment via QR, and admin screens.',
         vi: 'Onboarding, hồ sơ, bài đăng, nhiệm vụ và bảng xếp hạng phần thưởng, thanh toán membership bằng QR, và các màn hình admin.' },
     ],
-    stack: ['reactNative', 'expo', 'javascript', 'gemini', 'removebg', 'firebase', 'signalr', 'dotnet'],
+    stack: ['reactNative', 'expo', 'javascript', 'gemini', 'removebg', 'firebase', 'signalr'],
+    teamStack: ['dotnet', 'mysql'],
     links: { github: 'https://github.com/nnthach/Buddy-Verse-Mobile' },
     rebuiltNote: {
       en: "This early version called the AI APIs directly from the app. If I rebuilt it today, I'd move those calls behind a backend proxy so API keys never ship inside the app.",

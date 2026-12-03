@@ -68,7 +68,8 @@
     "stack": "Công nghệ",
     "rebuilt": "Nếu làm lại",
     "prev": "Dự án trước",
-    "next": "Dự án tiếp theo"
+    "next": "Dự án tiếp theo",
+    "teamStack": "Backend của nhóm"
   },
   "contact": {
     "title": "Liên hệ",

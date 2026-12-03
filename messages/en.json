@@ -68,7 +68,8 @@
     "stack": "Tech stack",
     "rebuilt": "If I rebuilt it",
     "prev": "Previous project",
-    "next": "Next project"
+    "next": "Next project",
+    "teamStack": "Team backend"
   },
   "contact": {
     "title": "Contact",

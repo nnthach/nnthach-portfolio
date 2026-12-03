@@ -43,3 +43,11 @@ test('vietnamese detail page', async ({ page }) => {
   await page.goto('/vi/portfolio/buddy-verse');
   await expect(page.getByRole('main').getByText('Phiên bản đầu này gọi API AI trực tiếp từ ứng dụng.', { exact: false })).toBeVisible();
 });
+
+test('buddy verse labels the team backend separately', async ({ page }) => {
+  await page.goto('/portfolio/buddy-verse');
+  const team = page.getByRole('list', { name: 'Team backend' });
+  await expect(team).toContainText('.NET');
+  await expect(team).toContainText('MySQL');
+  await expect(page.getByRole('list', { name: 'Tech stack' })).not.toContainText('.NET');
+});
