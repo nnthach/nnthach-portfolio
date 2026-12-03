@@ -36,7 +36,7 @@ export function ProfileSidebar() {
   return (
     <aside className="relative rounded-card border border-line bg-card p-4 md:p-6 desk:sticky desk:top-[60px] desk:w-[330px] desk:shrink-0 desk:p-7">
       <div className="flex items-center gap-4 desk:flex-col desk:text-center">
-        <AvatarLightbox src={profile.avatar} name={profile.name} />
+        <AvatarLightbox src={profile.avatar} photo={profile.photo} name={profile.name} />
         <div className="min-w-0">
           <h2 className="text-lg font-semibold md:text-xl">{profile.name}</h2>
           <p className="mt-2 inline-block rounded-full bg-card-2 px-3 py-1 text-xs text-muted">{l(profile.title, locale)}</p>

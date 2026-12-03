@@ -60,8 +60,12 @@ test('mobile: bottom tab bar and collapsible contacts', async ({ page }, info) =
 test('avatar lightbox opens and closes with Escape', async ({ page }) => {
   await page.goto('/');
   const avatar = page.getByRole('button', { name: 'View photo' });
+  await expect(avatar.getByRole('img', { name: 'Nguyen Ngoc Thach' })).toBeVisible();
   await avatar.click();
   await expect(page.getByRole('dialog')).toBeVisible();
+  const photo = page.getByRole('dialog').getByRole('img', { name: 'Nguyen Ngoc Thach' });
+  await expect(photo).toBeVisible();
+  expect(await photo.evaluate((el: HTMLImageElement) => el.naturalHeight > el.naturalWidth)).toBe(true); // full portrait, not the square crop
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(avatar).toBeFocused();

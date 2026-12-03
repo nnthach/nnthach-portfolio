@@ -11,5 +11,6 @@ export const profile: Profile = {
   github: 'https://github.com/nnthach',
   linkedin: 'https://www.linkedin.com/in/nnthach/',
   cvPath: '/cv/Nguyen-Ngoc-Thach-CV.pdf',
-  // avatar: set when Thach supplies the file (plan Task 13)
+  avatar: '/images/avatar.jpg',
+  photo: '/images/photo.jpg',
 };

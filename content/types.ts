@@ -54,4 +54,6 @@ export type Profile = {
   linkedin: string;
   cvPath: string;
   avatar?: string;
+  /** full portrait shown in the lightbox */
+  photo?: string;
 };
