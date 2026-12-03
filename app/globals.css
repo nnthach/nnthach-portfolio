@@ -5,8 +5,8 @@
   --card: #121821;
   --card-2: #18202b;
   --line: #253141;
-  --text: #eaf3fb;
-  --muted: #93a4b8;
+  --text: #f8fbfe;
+  --muted: #d2dce7; /* reference body text is #d6d6d6; same lightness, Ice/Sky tint */
   --accent: #7dd3fc;
   --accent-dim: rgba(125, 211, 252, 0.35);
   --btn: #e0f2fe;

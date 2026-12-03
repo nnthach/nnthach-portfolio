@@ -18,7 +18,7 @@ export default async function OgImage() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', gap: 64, padding: 96,
-        background: 'linear-gradient(180deg, #121821 0%, #0b0f14 70%)', color: '#eaf3fb' }}>
+        background: 'linear-gradient(180deg, #121821 0%, #0b0f14 70%)', color: '#f8fbfe' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={avatar} width={260} height={260} alt="" style={{ borderRadius: 40, border: '2px solid #2d3b4d' }} />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
