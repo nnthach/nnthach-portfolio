@@ -42,6 +42,14 @@ body {
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
+}
+
+/* Sora has no Vietnamese subset; Inter renders diacritics correctly */
+html[lang='vi'] :is(h1, h2, h3, h4) {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4 {
   letter-spacing: -0.02em;
 }
 
