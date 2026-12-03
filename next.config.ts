@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // the Portfolio tab was renamed to Projects; keep old shared links working
   redirects() {
     return [
+      { source: '/portfolio', destination: '/projects', permanent: true },
+      { source: '/vi/portfolio', destination: '/vi/projects', permanent: true },
       { source: '/portfolio/:path*', destination: '/projects/:path*', permanent: true },
       { source: '/vi/portfolio/:path*', destination: '/vi/projects/:path*', permanent: true },
     ];
