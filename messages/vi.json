@@ -24,5 +24,21 @@
     "title": "Không tìm thấy trang",
     "text": "Trang bạn tìm không tồn tại.",
     "back": "Về trang Giới thiệu"
+  },
+  "about": {
+    "title": "Giới thiệu",
+    "cta": "Cùng hợp tác nhé",
+    "enjoy": "Điều mình yêu thích",
+    "skills": "Kỹ năng",
+    "askAi": "Vẫn tò mò? Hỏi AI về mình",
+    "askAiList": "Hỏi AI"
+  },
+  "resume": {
+    "title": "Hồ sơ",
+    "education": "Học vấn",
+    "experience": "Kinh nghiệm",
+    "downloadCv": "Tải CV",
+    "gpa": "GPA tích luỹ",
+    "tech": "Công nghệ"
   }
 }

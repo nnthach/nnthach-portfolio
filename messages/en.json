@@ -24,5 +24,21 @@
     "title": "Page not found",
     "text": "The page you're looking for doesn't exist.",
     "back": "Back to About"
+  },
+  "about": {
+    "title": "About me",
+    "cta": "Let's Work Together",
+    "enjoy": "What I enjoy",
+    "skills": "Skills",
+    "askAi": "Still curious? Ask AI about my work",
+    "askAiList": "Ask AI"
+  },
+  "resume": {
+    "title": "Resume",
+    "education": "Education",
+    "experience": "Experience",
+    "downloadCv": "Download CV",
+    "gpa": "Cumulative GPA",
+    "tech": "Tech"
   }
 }

@@ -52,7 +52,7 @@ export function ProfileSidebar() {
 
       <div id="profile-more" className={`${open ? 'block' : 'hidden'} desk:block`}>
         <hr className="my-5 border-line" />
-        <ul className="grid gap-4 md:grid-cols-2 desk:grid-cols-1">
+        <ul className="grid gap-4 md:max-desk:grid-cols-2">
           <Row icon={<Mail size={16} aria-hidden />} label={t('email')}>
             <span className="flex items-center gap-2">
               <a href={`mailto:${profile.email}`} className="truncate hover:text-accent">{profile.email}</a>
