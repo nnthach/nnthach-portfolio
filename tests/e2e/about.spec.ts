@@ -48,3 +48,14 @@ test('resume in vietnamese formats dates', async ({ page }) => {
   await page.goto('/vi/resume');
   await expect(page.getByRole('main').getByTestId('period').nth(1)).toHaveText('Tháng 5/2026 → Tháng 10/2026 • 6 tháng');
 });
+
+test('skill chips: brand-coloured logos and a corner-only gradient border', async ({ page }) => {
+  await page.goto('/');
+  const react = page.getByRole('main').getByRole('listitem').filter({ hasText: /^React$/ });
+  expect(await react.locator('svg').evaluate((el) => getComputedStyle(el).fill)).toBe('rgb(97, 218, 251)'); // #61DAFB
+  // brands whose colour is near-black would vanish on the dark card, so they fall back to the text colour
+  const next = page.getByRole('main').getByRole('listitem').filter({ hasText: /^Next\.js$/ });
+  expect(await next.locator('svg').evaluate((el) => getComputedStyle(el).fill)).not.toBe('rgb(0, 0, 0)');
+  expect(await react.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient/);
+  expect(await react.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+});

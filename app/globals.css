@@ -115,3 +115,27 @@ h1, h2, h3, h4 {
   .group:hover .cover-img { transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Skill chip: 1px border that is only lit at the top-left corner and fades out, like the reference */
+.skill-chip {
+  position: relative;
+  isolation: isolate;
+  border-radius: 999px;
+  background: linear-gradient(to bottom right, rgba(125, 211, 252, 0.65) 0%, transparent 55%);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.skill-chip::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--card-2);
+}
+.skill-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-chip:hover { transform: none; }
+}

@@ -5,8 +5,8 @@ import { Icon } from '@/components/ui/Icon';
 export function SkillBadge({ tech }: { tech: TechKey }) {
   const { label, icon } = techRegistry[tech];
   return (
-    <li className="group flex items-center gap-2 rounded-full border border-line bg-card-2 py-1.5 pl-2.5 pr-3.5 text-[13px] font-normal transition-colors hover:border-accent-dim">
-      <Icon icon={icon} size={14} className="text-muted transition-colors group-hover:text-accent" />
+    <li className="skill-chip flex items-center gap-2 py-1.5 pl-2.5 pr-3.5 text-[13px] font-normal">
+      <Icon icon={icon} size={16} brand className="text-accent" />
       {label}
     </li>
   );
