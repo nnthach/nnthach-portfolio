@@ -9,10 +9,10 @@ export function LocaleSwitch() {
   const current = useLocale();
   const pathname = usePathname();
   return (
-    <div role="group" aria-label={t('language')} className="inline-flex rounded-full bg-card-2 p-0.5 text-xs font-medium">
+    <div role="group" aria-label={t('language')} className="inline-flex h-9 items-center gap-0.5 rounded-[10px] bg-card-2 p-1 text-[13px] font-medium">
       {locales.map((l) => (
         <Link key={l} href={pathname} locale={l} aria-current={l === current ? 'true' : undefined}
-          className={`rounded-full px-2.5 py-1 transition-colors ${l === current ? 'bg-line text-accent' : 'text-muted hover:text-text'}`}>
+          className={`grid h-7 place-items-center rounded-[7px] px-3 transition-colors ${l === current ? 'bg-line text-accent' : 'text-muted hover:text-text'}`}>
           {l.toUpperCase()}
         </Link>
       ))}

@@ -40,14 +40,11 @@ test('server error shows the fallback email', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('alert')).toContainText('nguyenngocthach2301@gmail.com');
 });
 
-test('quick contacts, CV and hidden honeypot', async ({ page }) => {
+test('no quick-contact row (sidebar has them) and hidden honeypot', async ({ page }) => {
   await page.goto('/contact');
   const main = page.getByRole('main');
-  await expect(main.getByRole('link', { name: 'nguyenngocthach2301@gmail.com' })).toBeVisible();
-  await expect(main.getByRole('link', { name: '0903 532 335' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'LinkedIn' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'GitHub' })).toBeVisible();
-  await expect(main.getByRole('link', { name: 'Download CV' })).toBeVisible();
+  await expect(main.getByRole('list', { name: 'Quick contacts' })).toHaveCount(0);
+  await expect(main.getByRole('link', { name: 'Download CV' })).toHaveCount(0);
   const trap = page.locator('input[name="company"]');
   await expect(trap).toBeHidden();
   await expect(trap).toHaveAttribute('tabindex', '-1');

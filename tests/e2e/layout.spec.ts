@@ -28,3 +28,12 @@ for (const [width, column] of [[1024, 950], [768, 700]] as const) {
     expect((await box(page, 'main')).w).toBe(column);
   });
 }
+
+test('language toggle matches the social buttons in height', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const aside = page.getByRole('complementary');
+  const social = await aside.getByRole('link', { name: 'GitHub' }).boundingBox();
+  const toggle = await aside.getByRole('group', { name: 'Language' }).boundingBox();
+  expect(toggle!.height).toBe(social!.height);
+});
