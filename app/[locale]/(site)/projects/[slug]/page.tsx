@@ -4,8 +4,6 @@ import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { siGithub } from 'simple-icons';
-import { techRegistry } from '@/content/registry';
-import type { TechKey } from '@/content/types';
 import { locales, type Locale } from '@/i18n/config';
 import { Link } from '@/i18n/routing';
 import { l } from '@/lib/l10n';
@@ -13,6 +11,7 @@ import { getNeighbors, getProject, getProjects } from '@/lib/projects';
 import { Button } from '@/components/ui/Button';
 import { Icon } from '@/components/ui/Icon';
 import { ProjectCover } from '@/components/portfolio/ProjectCover';
+import { SkillBadge } from '@/components/about/SkillGroup';
 
 export const dynamicParams = false;
 
@@ -76,13 +75,13 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-semibold">{t('stack')}</h2>
         <ul aria-label={t('stack')} className="flex flex-wrap gap-2">
-          {project.stack.map((k) => <StackBadge key={k} k={k} />)}
+          {project.stack.map((k) => <SkillBadge key={k} tech={k} />)}
         </ul>
         {project.teamStack && (
           <>
             <h3 className="mb-3 mt-5 text-sm font-semibold text-muted">{t('teamStack')}</h3>
             <ul aria-label={t('teamStack')} className="flex flex-wrap gap-2">
-              {project.teamStack.map((k) => <StackBadge key={k} k={k} />)}
+              {project.teamStack.map((k) => <SkillBadge key={k} tech={k} />)}
             </ul>
           </>
         )}
@@ -102,13 +101,5 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
           <span className="flex items-center gap-1 text-muted">{t('next')}<ArrowRight size={14} aria-hidden /></span>{next.title}</Link>}
       </nav>
     </article>
-  );
-}
-
-function StackBadge({ k }: { k: TechKey }) {
-  return (
-    <li className="flex items-center gap-2 rounded-full border border-line bg-card-2 py-1.5 pl-2.5 pr-3.5 text-[13px] font-normal">
-      <Icon icon={techRegistry[k].icon} size={14} className="text-muted" /> {techRegistry[k].label}
-    </li>
   );
 }

@@ -121,7 +121,7 @@ h1, h2, h3, h4 {
 .corner-border {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(to bottom right, rgba(125, 211, 252, 0.65) 0%, transparent 55%);
+  background: linear-gradient(to bottom right, rgba(125, 211, 252, 0.4) 0%, transparent 55%);
 }
 .corner-border::after {
   content: '';

@@ -56,13 +56,13 @@ test('skill chips: brand-coloured logos and a corner-only gradient border', asyn
   // brands whose colour is near-black would vanish on the dark card, so they fall back to the text colour
   const next = page.getByRole('main').getByRole('listitem').filter({ hasText: /^Next\.js$/ });
   expect(await next.locator('svg').evaluate((el) => getComputedStyle(el).fill)).not.toBe('rgb(0, 0, 0)');
-  expect(await react.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient/);
-  expect(await react.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+  await expect(react).toHaveCSS('background-image', /^linear-gradient/);
+  await expect(react).toHaveCSS('border-top-width', '0px');
 });
 
 test('what-I-enjoy cards use the same corner-lit border as the skill chips', async ({ page }) => {
   await page.goto('/');
   const card = page.getByRole('list', { name: 'What I enjoy' }).getByRole('listitem').first();
-  expect(await card.evaluate((el) => getComputedStyle(el).backgroundImage)).toMatch(/^linear-gradient/);
-  expect(await card.evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+  await expect(card).toHaveCSS('background-image', /^linear-gradient/);
+  await expect(card).toHaveCSS('border-top-width', '0px');
 });

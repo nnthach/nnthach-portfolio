@@ -47,11 +47,19 @@ test('old /portfolio links redirect to /projects', async ({ page }) => {
 test('project card is one framed box: cover and info share a corner-lit border and fill', async ({ page }) => {
   await page.goto('/projects');
   const card = page.getByRole('main').getByRole('link', { name: /Buddy Verse/ }).first();
-  const s = await card.evaluate((el) => {
-    const c = getComputedStyle(el);
-    return { bg: c.backgroundImage, pad: parseFloat(c.paddingTop), fill: getComputedStyle(el, '::after').backgroundColor };
-  });
-  expect(s.bg).toMatch(/^linear-gradient/);
+  await expect(card).toHaveCSS('background-image', /^linear-gradient/); // retries until the stylesheet has loaded
+  const s = await card.evaluate((el) => ({ pad: parseFloat(getComputedStyle(el).paddingTop), fill: getComputedStyle(el, '::after').backgroundColor }));
   expect(s.pad).toBeGreaterThanOrEqual(8);
   expect(s.fill).not.toBe('rgba(0, 0, 0, 0)');
+});
+
+test('card: no tech icons on the cover, stack tags have a visible background', async ({ page }) => {
+  await page.goto('/projects');
+  const card = page.getByRole('main').getByRole('link', { name: /Buddy Verse/ }).first();
+  await expect(card.locator('svg[role="img"]')).toHaveCount(0);
+  const tag = card.getByRole('listitem').first();
+  await expect(card).toHaveCSS('background-image', /^linear-gradient/);
+  const [tagBg, fill] = await tag.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el.closest('a')!, '::after').backgroundColor]);
+  expect(tagBg).not.toBe('rgba(0, 0, 0, 0)');
+  expect(tagBg).not.toBe(fill); // must stand out from the card fill
 });

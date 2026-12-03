@@ -51,3 +51,11 @@ test('buddy verse labels the team backend separately', async ({ page }) => {
   await expect(team).toContainText('MySQL');
   await expect(page.getByRole('list', { name: 'Tech stack' })).not.toContainText('.NET');
 });
+
+test('detail stack uses the same brand-coloured skill chips, no icons on the hero cover', async ({ page }) => {
+  await page.goto('/projects/buddy-verse');
+  const main = page.getByRole('main');
+  const chip = main.getByRole('list', { name: 'Tech stack' }).getByRole('listitem').first();
+  await expect(chip).toHaveClass(/skill-chip/);
+  await expect(main.locator('.cover-img svg')).toHaveCount(0);
+});
