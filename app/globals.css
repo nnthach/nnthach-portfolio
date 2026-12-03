@@ -61,3 +61,36 @@ h1, h2, h3, h4 {
 @utility bg-main-card {
   background: linear-gradient(180deg, rgba(125, 211, 252, 0.06), transparent 40%), var(--card);
 }
+
+/* cursor-follow border glow (set by useCursorGlow) */
+.glow-card {
+  position: relative;
+  transition: transform 200ms var(--ease);
+}
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(240px circle at var(--glow-x, -999px) var(--glow-y, -999px), var(--accent-dim), transparent 70%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+@media (pointer: fine) {
+  .glow-card:hover { transform: translateY(-4px); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.toast-in { animation: toast-in 250ms var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 150ms !important;
+    animation-duration: 150ms !important;
+  }
+  .glow-card:hover { transform: none; }
+  .toast-in { animation-name: none; }
+}
