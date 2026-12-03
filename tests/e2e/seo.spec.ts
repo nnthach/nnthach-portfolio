@@ -32,3 +32,12 @@ test('og image renders and project pages reference it', async ({ page, request }
   expect(og).toBeTruthy();
   expect((await request.get(og!)).status()).toBe(200);
 });
+
+test('favicon is the avatar, not the default Next icon', async ({ page, request }) => {
+  await page.goto('/');
+  const icon = await page.locator('link[rel="icon"]').first().getAttribute('href');
+  expect(icon).toMatch(/\/icon\.png/);
+  expect((await request.get(icon!)).headers()['content-type']).toContain('image/png');
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', /\/apple-icon\.png/);
+  await expect(page.locator('link[rel="icon"][href*="favicon.ico"]')).toHaveCount(0);
+});
