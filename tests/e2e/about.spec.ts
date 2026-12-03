@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3100';
 
-test('about intro, CTA, services, skills and ask-ai', async ({ page }, info) => {
+test('about intro (no CTA, like the reference), services, skills and ask-ai', async ({ page }, info) => {
   await page.goto('/');
   const main = page.getByRole('main');
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('About me');
   await expect(main.getByText("Hi, I'm Thach — a Software Engineer who enjoys turning ideas into real-world products.")).toBeVisible();
   await expect(main.getByText("Have an idea worth building? Let's make it happen.")).toBeVisible();
-  await expect(main.getByRole('link', { name: "Let's Work Together" })).toHaveAttribute('href', '/contact');
+  await expect(main.getByRole('link', { name: "Let's Work Together" })).toHaveCount(0);
 
   const services = main.getByRole('list', { name: 'What I enjoy' }).getByRole('heading');
   await expect(services).toHaveText(['Web Development', 'Mobile Apps', 'AI Solutions', 'Workflow Automation', 'Building Real Products', 'Problem Solving']);

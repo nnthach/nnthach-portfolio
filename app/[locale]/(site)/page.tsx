@@ -6,8 +6,6 @@ import { skillGroups } from '@/content/skills';
 import type { Locale } from '@/i18n/config';
 import { l } from '@/lib/l10n';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { Button } from '@/components/ui/Button';
-import { MagneticButton } from '@/components/motion/MagneticButton';
 import { ServiceCard } from '@/components/about/ServiceCard';
 import { SkillGroup } from '@/components/about/SkillGroup';
 import { AskAIRow } from '@/components/about/AskAIRow';
@@ -27,11 +25,8 @@ export default async function AboutPage({ params }: PageProps<'/[locale]'>) {
       {/* JSON-LD is our own static data; escape < so it can't close the script tag */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd(locale)).replace(/</g, '\\u003c') }} />
       <PageHeader title={t('title')} />
-      <div className="max-w-[68ch] space-y-4 text-muted">
+      <div className="space-y-4 text-muted">
         {l(about.intro, locale).split('\n\n').map((p) => <p key={p}>{p}</p>)}
-      </div>
-      <div className="mt-6">
-        <MagneticButton><Button href="/contact">{t('cta')}</Button></MagneticButton>
       </div>
 
       <section className="mt-10">

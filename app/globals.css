@@ -30,7 +30,7 @@
   --radius-card: 18px;
   --radius-inner: 14px;
   --radius-btn: 12px;
-  --breakpoint-desk: 1250px;
+  --breakpoint-desk: 78.125rem; /* 1250px; rem so Tailwind orders it after lg (px vs rem sorted it first) */
 }
 
 body {

@@ -34,7 +34,7 @@ export function ProfileSidebar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <aside className="relative rounded-card border border-line bg-card p-4 md:p-6 desk:sticky desk:top-12 desk:w-[275px] desk:shrink-0 desk:p-7">
+    <aside className="relative rounded-card border border-line bg-card p-4 md:p-6 desk:sticky desk:top-[60px] desk:w-[330px] desk:shrink-0 desk:p-7">
       <div className="flex items-center gap-4 desk:flex-col desk:text-center">
         <AvatarLightbox src={profile.avatar} name={profile.name} />
         <div className="min-w-0">

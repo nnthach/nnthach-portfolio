@@ -23,7 +23,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
     <>
       <PageHeader title={t('title')} />
       {/* DRAFT copy: confirm with Thach */}
-      <p className="mb-6 max-w-[60ch] text-muted">{t('intro')}</p>
+      <p className="mb-6 text-muted">{t('intro')}</p>
       <ul aria-label={t('quick')} className="mb-8 flex flex-wrap gap-3">
         <li><a href={`mailto:${profile.email}`} className={link}><Mail size={16} aria-hidden />{profile.email}</a></li>
         <li><a href={profile.phoneHref} className={link}><Phone size={16} aria-hidden />{profile.phone}</a></li>

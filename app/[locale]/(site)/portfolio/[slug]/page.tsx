@@ -61,12 +61,12 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/portf
 
       <section className="mt-10">
         <h2 className="mb-3 text-lg font-semibold">{t('problem')}</h2>
-        <p className="max-w-[68ch] text-muted">{l(project.problem, locale)}</p>
+        <p className="text-muted">{l(project.problem, locale)}</p>
       </section>
 
       <section className="mt-8">
         <h2 className="mb-3 text-lg font-semibold">{t('highlights')}</h2>
-        <ul aria-label={t('highlights')} className="max-w-[68ch] space-y-2 text-muted">
+        <ul aria-label={t('highlights')} className="space-y-2 text-muted">
           {project.highlights.map((h) => (
             <li key={h.en} className="relative pl-4 before:absolute before:left-0 before:top-[0.65em] before:size-1.5 before:rounded-full before:bg-accent">{l(h, locale)}</li>
           ))}

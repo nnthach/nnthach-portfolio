@@ -11,7 +11,7 @@ for (const path of ['/', '/resume', '/portfolio', '/portfolio/buddy-verse', '/co
   });
 }
 
-test('keyboard reaches nav, CTA and every form field with a visible outline', async ({ page }, info) => {
+test('keyboard reaches nav and every form field with a visible outline', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'keyboard flow is a desktop concern');
   const reached = async (target: import('@playwright/test').Locator, max = 40) => {
     for (let i = 0; i < max; i++) {
@@ -26,7 +26,6 @@ test('keyboard reaches nav, CTA and every form field with a visible outline', as
   };
   await page.goto('/');
   await reached(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Resume' }));
-  await reached(page.getByRole('link', { name: "Let's Work Together" }));
   await page.goto('/contact');
   for (const label of ['Full name', 'Email', 'Subject', 'Message']) {
     await reached(page.getByLabel(label, { exact: label === 'Email' }));
