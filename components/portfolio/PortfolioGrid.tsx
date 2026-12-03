@@ -11,12 +11,16 @@ import { ProjectCard } from './ProjectCard';
 
 const FILTERS: ProjectFilter[] = ['all', 'web', 'mobile', 'ai'];
 
-export function PortfolioGrid() {
+/** Reads ?filter= on the client; the page renders <PortfolioGrid filter="all" /> as the Suspense fallback so the grid is in the static HTML. */
+export function PortfolioGridFromUrl() {
+  return <PortfolioGrid filter={parseFilter(useSearchParams().get('filter') ?? undefined)} />;
+}
+
+export function PortfolioGrid({ filter }: { filter: ProjectFilter }) {
   const t = useTranslations('portfolio');
   const reduce = useReducedMotion();
   const router = useRouter();
   const pathname = usePathname();
-  const filter = parseFilter(useSearchParams().get('filter') ?? undefined);
   const projects = filterProjects(getProjects(), filter);
 
   const select = (f: ProjectFilter) =>

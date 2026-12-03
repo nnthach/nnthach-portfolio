@@ -36,4 +36,9 @@ test.describe('without JavaScript', () => {
       return o;
     })).toBe(1);
   });
+
+  test('portfolio grid is in the server HTML', async ({ page }) => {
+    await page.goto('/portfolio');
+    await expect(page.getByRole('list', { name: 'Projects' }).getByRole('link')).toHaveCount(4);
+  });
 });
