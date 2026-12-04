@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata, personJsonLd } from '@/lib/seo';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { about, services } from '@/content/about';
+import { profile } from '@/content/profile';
 import { skillGroups } from '@/content/skills';
 import type { Locale } from '@/i18n/config';
 import { l } from '@/lib/l10n';
@@ -13,7 +14,8 @@ import { AskAIRow } from '@/components/about/AskAIRow';
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const locale = (await params).locale as Locale;
   const t = await getTranslations({ locale, namespace: 'meta.about' });
-  return pageMetadata({ locale, path: '', title: t('title'), description: t('description') });
+  // name searches are the main way people land here, so the home title leads with name and role
+  return pageMetadata({ locale, path: '', title: t('title'), description: t('description'), fullTitle: `${profile.name} | ${l(profile.title, locale)}` });
 }
 
 export default async function AboutPage({ params }: PageProps<'/[locale]'>) {

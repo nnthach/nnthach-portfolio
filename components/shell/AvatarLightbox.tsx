@@ -19,7 +19,7 @@ export function AvatarLightbox({ src, photo, name }: Props) {
       <button type="button" aria-label={t('viewPhoto')} onClick={() => ref.current?.showModal()}
         className="shrink-0 overflow-hidden rounded-[18px] border border-line transition-transform duration-300 hover:scale-[1.03]">
         {src
-          ? <Image src={src} alt={name} width={112} height={112} sizes="(min-width: 1250px) 112px, 80px" className="size-20 object-cover desk:size-28" />
+          ? <Image src={src} alt={name} width={112} height={112} sizes="(min-width: 1250px) 112px, 80px" loading="eager" className="size-20 object-cover desk:size-28" />
           : <Monogram className="size-20 text-2xl desk:size-28 desk:text-3xl" />}
       </button>
       {/* native dialog: Esc closes it and focus returns to the opener */}

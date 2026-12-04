@@ -13,6 +13,9 @@ const inter = Inter({ subsets: ['latin', 'vietnamese'], variable: '--font-inter'
 
 export const metadata: Metadata = { metadataBase: new URL(SITE_URL), title: 'Nguyen Ngoc Thach' };
 
+// Any other first segment (e.g. /favicon.ico, /llms.txt) is a 404 at routing time instead of a 500 from notFound() in the root layout.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
