@@ -13,5 +13,7 @@ export default defineConfig({
     url: 'http://localhost:3100',
     reuseExistingServer: false,
     timeout: 240_000,
+    // dummy container so GTM wiring is exercised; tests abort every request to Google
+    env: { ...(process.env as Record<string, string>), NEXT_PUBLIC_GTM_ID: 'GTM-TEST000' },
   },
 });
