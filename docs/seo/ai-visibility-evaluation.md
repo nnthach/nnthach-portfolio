@@ -14,7 +14,7 @@ Run §1 once after each deploy that touches SEO. Run §2 to §4 monthly; the nex
   ```
 - [ ] Google Rich Results Test (search.google.com/test/rich-results) on `/` and `/vi`: Person/ProfilePage detected with no errors. Person has no rich result of its own, so "detected, valid" is the target.
 - [ ] validator.schema.org on `/` and `/vi`: three nodes, no errors.
-- [ ] Search Console → URL Inspection on `/`: "URL is on Google" or "eligible"; the rendered HTML contains "Quick answers".
+- [ ] Search Console → URL Inspection on `/`: "URL is on Google" or "eligible".
 - [ ] Search Console → Sitemaps: `sitemap.xml` read successfully.
 
 ## 2. Google

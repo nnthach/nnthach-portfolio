@@ -10,8 +10,6 @@ import { PageHeader } from '@/components/ui/PageHeader';
 import { ServiceCard } from '@/components/about/ServiceCard';
 import { SkillGroup } from '@/components/about/SkillGroup';
 import { AskAIRow } from '@/components/about/AskAIRow';
-import { QuickAnswers } from '@/components/about/QuickAnswers';
-import { quickAnswers } from '@/content/answers';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const locale = (await params).locale as Locale;
@@ -46,8 +44,6 @@ export default async function AboutPage({ params }: PageProps<'/[locale]'>) {
           {skillGroups.map((g) => <SkillGroup key={g.key} title={l(g.title, locale)} items={g.items} />)}
         </div>
       </section>
-
-      <QuickAnswers items={quickAnswers} locale={locale} title={t('quickAnswers')} evidence={t('evidence')} />
 
       <AskAIRow locale={locale} title={t('askAi')} listLabel={t('askAiList')} />
     </>

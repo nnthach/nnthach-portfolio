@@ -1,6 +1,6 @@
 # GEO and AEO implementation (2026-12-06)
 
-Status: deployed to production in commit `7a7cb9b` (2026-12-06).
+Status: deployed to production in commit `7a7cb9b` (2026-12-06). Later the owner removed the Quick answers section from the About page; `content/answers.ts` stays as the source for `/llms.txt`.
 
 ## Plan
 

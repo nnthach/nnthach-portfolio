@@ -22,7 +22,7 @@ For AI search (ChatGPT Search, Gemini, Perplexity, Google AI Overviews) the aim 
 | Item | Status |
 |---|---|
 | ProfilePage + Person + WebSite graph on `/` and `/vi` | Done |
-| Quick answers (5 Q&As, EN/VI) with project links | Done; copy approved by owner 2026-12-06 |
+| Quick answers (5 Q&As, EN/VI) | Copy approved 2026-12-06. Shown on the About page, then removed from the UI at the owner's request (design); kept in `/llms.txt` |
 | `/llms.txt` generated from the content files | Done, as an experiment |
 | Case-study depth on project pages (decisions, trade-offs, results) | Needs owner input |
 | A short write-up of one real n8n workflow | Needs owner input |
