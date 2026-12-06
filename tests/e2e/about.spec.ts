@@ -66,3 +66,15 @@ test('what-I-enjoy cards use the same corner-lit border as the skill chips', asy
   await expect(card).toHaveCSS('background-image', /^linear-gradient/);
   await expect(card).toHaveCSS('border-top-width', '0px');
 });
+
+test('quick answers are server-rendered questions with links to project evidence', async ({ page }) => {
+  await page.goto('/');
+  const qa = page.getByRole('region', { name: 'Quick answers' });
+  await expect(qa.getByRole('heading', { level: 3 }).first()).toHaveText('Who is Nguyen Ngoc Thach?');
+  await expect(qa.getByRole('heading', { level: 3 })).toHaveCount(5);
+  await expect(qa.getByRole('link', { name: 'Ecommerce Bakery' }).first()).toHaveAttribute('href', '/projects/ecommerce-bakery');
+  await page.goto('/vi');
+  const vi = page.getByRole('region', { name: 'Hỏi nhanh' });
+  await expect(vi.getByRole('heading', { level: 3 }).first()).toHaveText('Nguyễn Ngọc Thạch là ai?');
+  await expect(vi.getByRole('link', { name: 'Ecommerce Bakery' }).first()).toHaveAttribute('href', '/vi/projects/ecommerce-bakery');
+});
