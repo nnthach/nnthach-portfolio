@@ -23,7 +23,7 @@ Severity: **High** blocks entity understanding or citation; **Medium** weakens i
 | 13 | n8n evidence | n8n appears as a skill and a service, but no project or write-up shows an n8n workflow. | Medium | Owner to supply a real example (decision D5) |
 | 14 | llms.txt | `/llms.txt` returned 404. | Low | Added as a generated experiment |
 | 15 | Analytics | GTM `GTM-KFLVRQT8` loads once per page, including on EN/VI. No GA4 tag yet. Vercel Analytics present. No duplicate tracking. | OK | GA4 when a Measurement ID exists |
-| 16 | Search Console | No `google-site-verification` meta tag in the HTML; verification may be via DNS. Status unknown from here. | Medium | Owner confirms (decision D1) |
+| 16 | Search Console | No `google-site-verification` meta tag in the HTML. Owner confirmed the property is verified (2026-12-06). | OK | Done 2026-12-06: sitemap submitted (16 URLs read), indexing requested for `/` and `/vi` |
 | 17 | GitHub | Website field already points to https://nnthach.id.vn. Display name "Thach Nguyen" differs from the site; bio truncated; the four portfolio repos have no description or topics. | Medium | Recommendations in strategy §4 |
 | 18 | LinkedIn | Not readable without login. | Unknown | Owner checks against strategy §4 |
 | 19 | Heading order | The sidebar name is an H2 that comes before the page H1 on every page. | Low | Left alone: shell-wide UI change, small benefit |

@@ -53,7 +53,7 @@ The goal is that GitHub, LinkedIn and the site use the same name, role and link,
 
 | ID | Decision | Default if no answer |
 |---|---|---|
-| D1 | Is nnthach.id.vn verified in Google Search Console, and by which method? A verification token can be added as a meta tag through `metadata.verification`. | Nothing added |
+| D1 | Google Search Console verification | Verified by owner 2026-12-06 (outside the site code; no meta tag needed) |
 | D2 | AI training preference in robots.txt: for example `GPTBot` / `Google-Extended` / `CCBot` disallowed, while search bots (`OAI-SearchBot`, `PerplexityBot`, Googlebot) stay allowed. | Allow all (current) |
 | D3 | Quick-answer wording and VI translation | Approved 2026-12-06 |
 | D4 | Project case-study details: decisions, trade-offs, results, team size. | Pages unchanged |

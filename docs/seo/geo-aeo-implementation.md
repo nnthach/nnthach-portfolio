@@ -1,6 +1,6 @@
 # GEO and AEO implementation (2026-12-06)
 
-Status: implemented locally, **not committed or deployed**.
+Status: deployed to production in commit `7a7cb9b` (2026-12-06).
 
 ## Plan
 
