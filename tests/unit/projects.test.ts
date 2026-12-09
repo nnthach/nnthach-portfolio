@@ -1,10 +1,11 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { techRegistry } from '@/content/registry';
 import { filterProjects, getNeighbors, getProject, getProjects, parseFilter } from '@/lib/projects';
 
 describe('projects', () => {
   test('order matches the spec', () => {
-    expect(getProjects().map((p) => p.slug)).toEqual(['artle-bakeshop', 'ecommerce-bakery', 'ev-battery-swap', 'buddy-verse']);
+    expect(getProjects().map((p) => p.slug)).toEqual(['artle-bakeshop', 'ask-thach', 'ev-battery-swap', 'ecommerce-bakery', 'buddy-verse']);
   });
 
   test('every stack key exists in the registry', () => {
@@ -30,14 +31,27 @@ describe('projects', () => {
 
   test('filterProjects by category', () => {
     expect(filterProjects(getProjects(), 'mobile').map((p) => p.slug)).toEqual(['ev-battery-swap', 'buddy-verse']);
-    expect(filterProjects(getProjects(), 'all')).toHaveLength(4);
+    expect(filterProjects(getProjects(), 'all')).toHaveLength(5);
+    expect(filterProjects(getProjects(), 'ai').map((p) => p.slug)).toEqual(['ask-thach', 'ecommerce-bakery', 'buddy-verse']);
   });
 
   test('neighbors', () => {
     const n = getNeighbors('artle-bakeshop');
     expect(n.prev).toBeUndefined();
-    expect(n.next?.slug).toBe('ecommerce-bakery');
+    expect(n.next?.slug).toBe('ask-thach');
+    expect(getNeighbors('ask-thach').next?.slug).toBe('ev-battery-swap');
     expect(getNeighbors('buddy-verse').next).toBeUndefined();
+  });
+
+  test('ask thach links the live app only (the repo is private)', () => {
+    expect(getProject('ask-thach')?.links).toEqual({ live: 'https://portfolio-chatbot-olive-one.vercel.app' });
+  });
+
+  test('every project has a screenshot and the file exists', () => {
+    for (const p of getProjects()) {
+      expect(p.image, p.slug).toBe(`/images/projects/${p.slug}.jpg`);
+      expect(existsSync(`public${p.image}`), p.image).toBe(true);
+    }
   });
 
   test('unknown slug returns undefined', () => {

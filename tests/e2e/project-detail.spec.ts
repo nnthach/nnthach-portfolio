@@ -30,7 +30,7 @@ test('buddy verse shows the rebuilt note', async ({ page }) => {
 test('next project link', async ({ page }) => {
   await page.goto('/projects/artle-bakeshop');
   await page.getByRole('link', { name: /Next project/ }).click();
-  await expect(page).toHaveURL((u) => u.pathname === '/projects/ecommerce-bakery');
+  await expect(page).toHaveURL((u) => u.pathname === '/projects/ask-thach');
 });
 
 test('unknown project is a 404 inside the shell', async ({ page }) => {

@@ -39,6 +39,6 @@ test.describe('without JavaScript', () => {
 
   test('portfolio grid is in the server HTML', async ({ page }) => {
     await page.goto('/projects');
-    await expect(page.getByRole('list', { name: 'Projects' }).getByRole('link')).toHaveCount(4);
+    await expect(page.getByRole('list', { name: 'Projects' }).getByRole('link')).toHaveCount(5);
   });
 });

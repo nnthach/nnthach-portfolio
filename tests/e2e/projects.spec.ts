@@ -3,17 +3,17 @@ import { expect, test } from '@playwright/test';
 const titles = (page: import('@playwright/test').Page) =>
   page.getByRole('main').getByRole('list', { name: 'Projects' }).getByRole('heading');
 
-test('shows four projects in spec order', async ({ page }) => {
+test('shows five projects in order', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText('Projects');
-  await expect(titles(page)).toHaveText(['Artle Bakeshop', 'Ecommerce Bakery', 'EV Battery Swap Management System', 'Buddy Verse']);
+  await expect(titles(page)).toHaveText(['Artle Bakeshop', 'Ask Thach', 'EV Battery Swap Management System', 'Ecommerce Bakery', 'Buddy Verse']);
 });
 
 test('AI filter updates the URL and the grid', async ({ page }) => {
   await page.goto('/projects');
   await page.getByRole('button', { name: 'AI', exact: true }).click();
   await expect(page).toHaveURL((u) => u.searchParams.get('filter') === 'ai');
-  await expect(titles(page)).toHaveText(['Ecommerce Bakery', 'Buddy Verse']);
+  await expect(titles(page)).toHaveText(['Ask Thach', 'Ecommerce Bakery', 'Buddy Verse']);
 });
 
 test('filter is read from the URL', async ({ page }) => {
@@ -24,7 +24,7 @@ test('filter is read from the URL', async ({ page }) => {
 
 test('unknown filter falls back to all', async ({ page }) => {
   await page.goto('/projects?filter=foo');
-  await expect(titles(page)).toHaveCount(4);
+  await expect(titles(page)).toHaveCount(5);
   await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -35,6 +35,16 @@ test('cards link to detail pages and reveal View Project on hover', async ({ pag
   test.skip(info.project.name !== 'desktop');
   await card.hover();
   await expect(card.getByText('View Project')).toBeVisible();
+});
+
+test('every project card shows its screenshot as the cover', async ({ page }) => {
+  await page.goto('/projects');
+  const imgs = page.getByRole('main').getByRole('list', { name: 'Projects' }).locator('img');
+  await expect(imgs).toHaveCount(5);
+  for (const img of await imgs.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
+  }
 });
 
 test('old /portfolio links redirect to /projects', async ({ page }) => {

@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
 
-test('sitemap lists 16 urls', async ({ request }) => {
+test('sitemap lists 18 urls', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
-  expect(xml.match(/<loc>/g)?.length).toBe(16);
+  expect(xml.match(/<loc>/g)?.length).toBe(18);
+  expect(xml).toContain('/vi/projects/ask-thach');
   expect(xml).toContain('/vi/projects/artle-bakeshop');
 });
 
