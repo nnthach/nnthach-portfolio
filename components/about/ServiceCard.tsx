@@ -6,8 +6,8 @@ import { useCursorGlow } from '@/components/motion/useCursorGlow';
 export function ServiceCard({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
   const ref = useCursorGlow<HTMLLIElement>();
   return (
-    <li ref={ref} className="glow-card corner-border flex gap-4 rounded-inner p-5">
-      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-accent-dim text-accent">
+    <li ref={ref} className="scroll-reveal glow-card corner-border group flex gap-4 rounded-inner p-5">
+      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] border border-accent-dim text-accent transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 motion-reduce:transform-none">
         {icon}
       </span>
       <div>

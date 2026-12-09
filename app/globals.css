@@ -145,3 +145,28 @@ h1, h2, h3, h4 {
 @media (prefers-reduced-motion: reduce) {
   .skill-chip:hover { transform: none; }
 }
+
+/* Blocks below the fold rise in as they enter the viewport. Pure CSS (scroll-driven, no JS),
+   so the server HTML is unchanged for crawlers; browsers without view() just show the block.
+   Uses `translate`, not `transform`, so hover lifts on the same element keep working. */
+@keyframes scroll-reveal {
+  from { opacity: 0.35; translate: 0 24px; }
+}
+.scroll-reveal {
+  animation: scroll-reveal linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 60%;
+}
+
+/* the accent bar under page titles draws in after the title */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+}
+.bar-grow {
+  transform-origin: left;
+  animation: bar-grow 600ms var(--ease) 200ms backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal, .bar-grow { animation: none; }
+}

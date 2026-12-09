@@ -9,14 +9,14 @@ const ICONS = { chatgpt: Sparkles, claude: siClaude, grok: Sparkles } as const;
 
 export function AskAIRow({ locale, title, listLabel }: { locale: Locale; title: string; listLabel: string }) {
   return (
-    <section className="mt-10">
+    <section className="scroll-reveal mt-10">
       <h2 className="mb-4 text-lg font-semibold md:text-xl">{title}</h2>
       <ul aria-label={listLabel} className="flex flex-wrap gap-3">
         {askAiLinks(SITE_URL, locale).map(({ provider, label, href }) => (
           <li key={provider}>
             <a href={href} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-btn border border-line bg-card-2 px-4 py-2.5 text-sm transition-colors hover:border-accent-dim hover:text-accent">
-              <Icon icon={ICONS[provider]} size={16} /> {label}
+              className="group flex items-center gap-2 rounded-btn border border-line bg-card-2 px-4 py-2.5 text-sm transition-[color,border-color,transform] duration-200 hover:border-accent-dim hover:text-accent active:scale-[0.97] motion-reduce:active:scale-100">
+              <span className="transition-transform duration-300 group-hover:rotate-12 motion-reduce:transform-none"><Icon icon={ICONS[provider]} size={16} /></span> {label}
             </a>
           </li>
         ))}

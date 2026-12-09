@@ -20,7 +20,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <ProjectCover project={project} typeLabel={t(`type.${project.type}`)} />
         <span className="pointer-events-none absolute inset-0 grid place-items-center rounded-inner bg-bg/40 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
           <span className="flex items-center gap-1.5 rounded-full bg-btn px-3.5 py-1.5 text-sm font-semibold text-btn-text">
-            {t('viewProject')} <ArrowRight size={14} aria-hidden />
+            {t('viewProject')} <ArrowRight size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none" />
           </span>
         </span>
       </div>

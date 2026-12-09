@@ -14,7 +14,7 @@ export function SkillBadge({ tech }: { tech: TechKey }) {
 
 export function SkillGroup({ title, items }: { title: string; items: TechKey[] }) {
   return (
-    <div>
+    <div className="scroll-reveal">
       <h3 className="mb-3 text-[11px] font-medium uppercase tracking-[0.08em] text-muted">{title}</h3>
       <ul className="flex flex-wrap gap-2">
         {items.map((k) => <SkillBadge key={k} tech={k} />)}

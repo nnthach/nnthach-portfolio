@@ -6,7 +6,7 @@ const styles: Record<Variant, string> = {
   primary: 'bg-btn text-btn-text hover:brightness-95',
   secondary: 'border border-line text-text hover:text-accent hover:border-accent-dim',
 };
-const base = 'inline-flex items-center justify-center gap-2 rounded-btn px-4 py-2.5 text-sm font-semibold font-heading transition-[color,border-color,filter] duration-200';
+const base = 'inline-flex items-center justify-center gap-2 rounded-btn px-4 py-2.5 text-sm font-semibold font-heading transition-[color,border-color,filter,transform] duration-200 active:scale-[0.97] motion-reduce:active:scale-100';
 
 type Props = { variant?: Variant; children: ReactNode; className?: string } & (
   | ({ href: string; external?: boolean; download?: boolean } & Omit<ComponentProps<'a'>, 'href'>)

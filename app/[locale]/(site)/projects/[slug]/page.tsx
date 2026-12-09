@@ -39,13 +39,13 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
 
   return (
     <article>
-      <Link href="/projects" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
-        <ArrowLeft size={14} aria-hidden /> {t('back')}
+      <Link href="/projects" className="group mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
+        <ArrowLeft size={14} aria-hidden className="transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transform-none" /> {t('back')}
       </Link>
       <ProjectCover project={project} typeLabel={tp(`type.${project.type}`)} size="hero" />
 
       <h1 className="mt-8 text-[26px] font-semibold leading-tight md:text-[32px]">{project.title}</h1>
-      <span aria-hidden className="mt-3 block h-1 w-9 rounded-[3px] bg-accent" />
+      <span aria-hidden className="bar-grow mt-3 block h-1 w-9 rounded-[3px] bg-accent" />
 
       <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
         <div><dt className="text-[11px] uppercase tracking-[0.08em] text-muted">{t('type')}</dt><dd>{tp(`type.${project.type}`)}</dd></div>
@@ -58,12 +58,12 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
         {project.links.github && <Button href={project.links.github} external variant="secondary"><Icon icon={siGithub} size={14} /> {t('github')}</Button>}
       </div>
 
-      <section className="mt-10">
+      <section className="scroll-reveal mt-10">
         <h2 className="mb-3 text-lg font-semibold">{t('problem')}</h2>
         <p className="text-muted">{l(project.problem, locale)}</p>
       </section>
 
-      <section className="mt-8">
+      <section className="scroll-reveal mt-8">
         <h2 className="mb-3 text-lg font-semibold">{t('highlights')}</h2>
         <ul aria-label={t('highlights')} className="space-y-2 text-muted">
           {project.highlights.map((h) => (
@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
         </ul>
       </section>
 
-      <section className="mt-8">
+      <section className="scroll-reveal mt-8">
         <h2 className="mb-3 text-lg font-semibold">{t('stack')}</h2>
         <ul aria-label={t('stack')} className="flex flex-wrap gap-2">
           {project.stack.map((k) => <SkillBadge key={k} tech={k} />)}
@@ -88,7 +88,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
       </section>
 
       {project.rebuiltNote && (
-        <aside className="mt-8 rounded-inner border border-accent-dim bg-card-2 p-5">
+        <aside className="scroll-reveal mt-8 rounded-inner border border-accent-dim bg-card-2 p-5">
           <h2 className="mb-2 text-sm font-semibold text-accent">{t('rebuilt')}</h2>
           <p className="text-sm text-muted">{l(project.rebuiltNote, locale)}</p>
         </aside>
@@ -96,9 +96,9 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
 
       <nav aria-label={tp('projects')} className="mt-12 flex justify-between gap-4 border-t border-line pt-6 text-sm">
         {prev ? <Link href={`/projects/${prev.slug}`} className="group flex flex-col hover:text-accent">
-          <span className="flex items-center gap-1 text-muted"><ArrowLeft size={14} aria-hidden />{t('prev')}</span>{prev.title}</Link> : <span />}
+          <span className="flex items-center gap-1 text-muted"><ArrowLeft size={14} aria-hidden className="transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transform-none" />{t('prev')}</span>{prev.title}</Link> : <span />}
         {next && <Link href={`/projects/${next.slug}`} className="group flex flex-col items-end text-right hover:text-accent">
-          <span className="flex items-center gap-1 text-muted">{t('next')}<ArrowRight size={14} aria-hidden /></span>{next.title}</Link>}
+          <span className="flex items-center gap-1 text-muted">{t('next')}<ArrowRight size={14} aria-hidden className="transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none" /></span>{next.title}</Link>}
       </nav>
     </article>
   );

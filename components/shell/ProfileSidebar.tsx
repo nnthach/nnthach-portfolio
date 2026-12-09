@@ -67,16 +67,16 @@ export function ProfileSidebar() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <ul aria-label={t('social')} className="flex gap-2">
             <li><a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"
-              className="grid size-9 place-items-center rounded-[10px] bg-card-2 text-muted hover:text-accent"><Icon icon={siGithub} /></a></li>
+              className="grid size-9 place-items-center rounded-[10px] bg-card-2 text-muted transition-[color,translate] duration-200 hover:-translate-y-0.5 hover:text-accent motion-reduce:hover:translate-y-0"><Icon icon={siGithub} /></a></li>
             <li><a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
-              className="grid size-9 place-items-center rounded-[10px] bg-card-2 text-muted hover:text-accent">
+              className="grid size-9 place-items-center rounded-[10px] bg-card-2 text-muted transition-[color,translate] duration-200 hover:-translate-y-0.5 hover:text-accent motion-reduce:hover:translate-y-0">
               <svg aria-hidden viewBox="0 0 24 24" width={16} height={16} fill="currentColor"><path d={LINKEDIN_PATH} /></svg></a></li>
           </ul>
           <LocaleSwitch />
         </div>
         <a href={profile.cvPath} download
-          className="mt-5 flex items-center justify-center gap-2 rounded-btn border border-line px-4 py-2.5 font-heading text-sm font-semibold text-text transition-colors hover:border-accent-dim hover:text-accent">
-          <Download size={16} aria-hidden /> {t('downloadCv')}
+          className="group mt-5 flex items-center justify-center gap-2 rounded-btn border border-line px-4 py-2.5 font-heading text-sm font-semibold text-text transition-colors hover:border-accent-dim hover:text-accent">
+          <Download size={16} aria-hidden className="transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:transform-none" /> {t('downloadCv')}
         </a>
       </div>
     </aside>

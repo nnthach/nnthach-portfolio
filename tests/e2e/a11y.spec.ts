@@ -5,6 +5,9 @@ for (const path of ['/', '/resume', '/projects', '/projects/buddy-verse', '/cont
   test(`no serious axe violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForTimeout(800); // let entrance animations settle so contrast is measured at rest
+    // scroll-driven reveals rest once scrolled past; at the bottom every block has fully entered
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(100);
     const { violations } = await new AxeBuilder({ page }).analyze();
     const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
     expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
