@@ -5,7 +5,7 @@ import { filterProjects, getNeighbors, getProject, getProjects, parseFilter } fr
 
 describe('projects', () => {
   test('order matches the spec', () => {
-    expect(getProjects().map((p) => p.slug)).toEqual(['artle-bakeshop', 'ask-thach', 'ev-battery-swap', 'ecommerce-bakery', 'buddy-verse']);
+    expect(getProjects().map((p) => p.slug)).toEqual(['artle-bakeshop', 'ask-thach', 'ev-battery-swap', 'ecommerce-bakery', 'buddy-verse', 'toyshelf']);
   });
 
   test('every stack key exists in the registry', () => {
@@ -30,8 +30,8 @@ describe('projects', () => {
   });
 
   test('filterProjects by category', () => {
-    expect(filterProjects(getProjects(), 'mobile').map((p) => p.slug)).toEqual(['ev-battery-swap', 'buddy-verse']);
-    expect(filterProjects(getProjects(), 'all')).toHaveLength(5);
+    expect(filterProjects(getProjects(), 'mobile').map((p) => p.slug)).toEqual(['ev-battery-swap', 'buddy-verse', 'toyshelf']);
+    expect(filterProjects(getProjects(), 'all')).toHaveLength(6);
     expect(filterProjects(getProjects(), 'ai').map((p) => p.slug)).toEqual(['ask-thach', 'ecommerce-bakery', 'buddy-verse']);
   });
 
@@ -40,11 +40,30 @@ describe('projects', () => {
     expect(n.prev).toBeUndefined();
     expect(n.next?.slug).toBe('ask-thach');
     expect(getNeighbors('ask-thach').next?.slug).toBe('ev-battery-swap');
-    expect(getNeighbors('buddy-verse').next).toBeUndefined();
+    expect(getNeighbors('buddy-verse').next?.slug).toBe('toyshelf');
+    expect(getNeighbors('toyshelf').next).toBeUndefined();
   });
 
   test('ask thach links the live app only (the repo is private)', () => {
     expect(getProject('ask-thach')?.links).toEqual({ live: 'https://portfolio-chatbot-olive-one.vercel.app' });
+  });
+
+  test('toyshelf links the live web portal and its repo', () => {
+    expect(getProject('toyshelf')?.links).toEqual({ live: 'https://toy-shelf-management.vercel.app', github: 'https://github.com/nnthach/ToyShelf-Management' });
+  });
+
+  test('toyshelf is a team project whose .NET + MySQL backend is listed as team stack', () => {
+    const t = getProject('toyshelf');
+    expect(t?.type).toBe('team');
+    expect(t?.teamStack).toEqual(['dotnet', 'mysql']);
+    expect(t?.stack).not.toContain('dotnet');
+  });
+
+  test('ev battery swap role is full-stack, not frontend with a backend team', () => {
+    const e = getProject('ev-battery-swap');
+    expect(e?.role.en).toMatch(/^Full-stack developer/);
+    expect(e?.role.vi).toMatch(/^Full-stack developer/);
+    expect(JSON.stringify(e)).not.toMatch(/backend engineers|đội backend|kỹ sư backend/);
   });
 
   test('every project has a screenshot and the file exists', () => {

@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test';
 const titles = (page: import('@playwright/test').Page) =>
   page.getByRole('main').getByRole('list', { name: 'Projects' }).getByRole('heading');
 
-test('shows five projects in order', async ({ page }) => {
+test('shows six projects in order', async ({ page }) => {
   await page.goto('/projects');
   await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toHaveText('Projects');
-  await expect(titles(page)).toHaveText(['Artle Bakeshop', 'Ask Thach', 'EV Battery Swap Management System', 'Ecommerce Bakery', 'Buddy Verse']);
+  await expect(titles(page)).toHaveText(['Artle Bakeshop', 'Ask Thach', 'EV Battery Swap Management System', 'Ecommerce Bakery', 'Buddy Verse', 'ToyShelf']);
 });
 
 test('AI filter updates the URL and the grid', async ({ page }) => {
@@ -18,13 +18,13 @@ test('AI filter updates the URL and the grid', async ({ page }) => {
 
 test('filter is read from the URL', async ({ page }) => {
   await page.goto('/projects?filter=mobile');
-  await expect(titles(page)).toHaveText(['EV Battery Swap Management System', 'Buddy Verse']);
+  await expect(titles(page)).toHaveText(['EV Battery Swap Management System', 'Buddy Verse', 'ToyShelf']);
   await expect(page.getByRole('button', { name: 'Mobile', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('unknown filter falls back to all', async ({ page }) => {
   await page.goto('/projects?filter=foo');
-  await expect(titles(page)).toHaveCount(5);
+  await expect(titles(page)).toHaveCount(6);
   await expect(page.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
 });
 
@@ -40,7 +40,7 @@ test('cards link to detail pages and reveal View Project on hover', async ({ pag
 test('every project card shows its screenshot as the cover', async ({ page }) => {
   await page.goto('/projects');
   const imgs = page.getByRole('main').getByRole('list', { name: 'Projects' }).locator('img');
-  await expect(imgs).toHaveCount(5);
+  await expect(imgs).toHaveCount(6);
   for (const img of await imgs.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth > 0)).toBe(true);
