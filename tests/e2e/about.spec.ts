@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3100';
-
 test('about intro (no CTA, like the reference), services, skills and ask-ai', async ({ page }, info) => {
   await page.goto('/');
   const main = page.getByRole('main');
@@ -17,18 +15,31 @@ test('about intro (no CTA, like the reference), services, skills and ask-ai', as
   await expect(main.getByText('Multi-Agent Workflows')).toBeVisible();
 
   const ask = main.getByRole('list', { name: 'Ask AI' }).getByRole('link');
-  await expect(ask).toHaveCount(3);
-  for (const a of await ask.all()) {
-    await expect(a).toHaveAttribute('target', '_blank');
-    await expect(a).toHaveAttribute('rel', /noopener/);
-  }
-  await expect(ask.first()).toHaveAttribute('href', /^https:\/\/chat\.openai\.com\/\?q=/);
-  expect(decodeURIComponent((await ask.first().getAttribute('href')) ?? '')).toContain(SITE);
+  await expect(ask).toHaveText(['Ask Thach']); // only the portfolio chatbot, no ChatGPT/Claude/Grok
+  await expect(ask).toHaveAttribute('href', 'https://portfolio-chatbot-olive-one.vercel.app');
+  await expect(ask).toHaveAttribute('target', '_blank');
+  await expect(ask).toHaveAttribute('rel', /noopener/);
 
   const cards = main.getByRole('list', { name: 'What I enjoy' }).getByRole('listitem');
   const [a, b] = [await cards.nth(0).boundingBox(), await cards.nth(1).boundingBox()];
   if (info.project.name === 'desktop') expect(Math.abs(a!.y - b!.y)).toBeLessThan(8); // 2 columns
   else expect(b!.y).toBeGreaterThan(a!.y); // 1 column
+});
+
+test('ask-ai section is centered under an accent bar', async ({ page }) => {
+  await page.goto('/');
+  const section = page.getByRole('main').locator('section', { has: page.getByRole('list', { name: 'Ask AI' }) });
+  await section.scrollIntoViewIfNeeded();
+  const [box, heading, bar] = [await section.boundingBox(), await section.getByRole('heading').boundingBox(), await section.locator('.bar-grow').boundingBox()];
+  const mid = box!.x + box!.width / 2;
+  expect(bar!.y).toBeLessThan(heading!.y); // bar sits above the heading
+  expect(Math.abs(bar!.x + bar!.width / 2 - mid)).toBeLessThan(2);
+  expect(Math.abs(heading!.x + heading!.width / 2 - mid)).toBeLessThan(2);
+  const row = await section.getByRole('list', { name: 'Ask AI' }).locator('li').evaluateAll((els) => {
+    const r = els.map((e) => e.getBoundingClientRect());
+    return { left: Math.min(...r.map((x) => x.left)), right: Math.max(...r.map((x) => x.right)) };
+  });
+  expect(Math.abs((row.left + row.right) / 2 - mid)).toBeLessThan(2);
 });
 
 test('resume timeline matches the CV', async ({ page }) => {

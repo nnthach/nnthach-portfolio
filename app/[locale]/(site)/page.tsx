@@ -45,7 +45,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]'>) {
         </div>
       </section>
 
-      <AskAIRow locale={locale} title={t('askAi')} listLabel={t('askAiList')} />
+      <AskAIRow title={t('askAi')} listLabel={t('askAiList')} />
     </>
   );
 }

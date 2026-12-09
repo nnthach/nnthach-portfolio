@@ -64,3 +64,18 @@ test.describe('reduced motion', () => {
     expect(await anim(page.getByRole('main').locator('header span[aria-hidden]'))).toBe('none');
   });
 });
+
+test('accent bars use a gradient: 56px under titles, 96px over the ask-ai section', async ({ page }) => {
+  const bar = (sel: string) =>
+    page.getByRole('main').locator(sel).evaluate((e) => ({ w: (e as HTMLElement).offsetWidth, bg: getComputedStyle(e).backgroundImage }));
+  for (const path of ['/', '/projects', '/projects/artle-bakeshop']) {
+    await page.goto(path);
+    const s = await bar('header .bar-grow, h1 ~ .bar-grow');
+    expect(s.w, path).toBe(56);
+    expect(s.bg, path).toMatch(/^linear-gradient/);
+  }
+  await page.goto('/');
+  const ask = await bar('section:has(ul[aria-label="Ask AI"]) .bar-grow');
+  expect(ask.w).toBe(96);
+  expect(ask.bg).toMatch(/^linear-gradient/);
+});

@@ -163,6 +163,11 @@ h1, h2, h3, h4 {
   from { transform: scaleX(0); }
 }
 .bar-grow {
+  display: block;
+  width: var(--bar-w, 56px);
+  height: 4px;
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, var(--accent), #6366f1);
   transform-origin: left;
   animation: bar-grow 600ms var(--ease) 200ms backwards;
 }

@@ -45,7 +45,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
       <ProjectCover project={project} typeLabel={tp(`type.${project.type}`)} size="hero" />
 
       <h1 className="mt-8 text-[26px] font-semibold leading-tight md:text-[32px]">{project.title}</h1>
-      <span aria-hidden className="bar-grow mt-3 block h-1 w-9 rounded-[3px] bg-accent" />
+      <span aria-hidden className="bar-grow mt-3" />
 
       <dl className="mt-6 grid gap-4 text-sm sm:grid-cols-3">
         <div><dt className="text-[11px] uppercase tracking-[0.08em] text-muted">{t('type')}</dt><dd>{tp(`type.${project.type}`)}</dd></div>
