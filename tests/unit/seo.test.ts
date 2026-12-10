@@ -38,6 +38,7 @@ describe('profileJsonLd', () => {
     const p = byType('en').Person!;
     expect(p.name).toBe('Nguyen Ngoc Thach');
     expect(p.alternateName).toContain('Nguyễn Ngọc Thạch');
+    expect(p.alternateName).toContain('nnthach'); // the handle people search for
     expect(p.image).toBe(SITE_URL + '/images/avatar.jpg');
     expect(p.email).toBe('nguyenngocthach2301@gmail.com');
     expect(p.sameAs).toEqual(['https://github.com/nnthach', 'https://www.linkedin.com/in/nnthach/']);

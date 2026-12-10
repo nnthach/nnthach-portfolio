@@ -11,7 +11,7 @@ export function llmsTxt(): string {
   const school = education[0]!;
   return [
     `# ${profile.name}`,
-    `> ${profile.name} (Nguyễn Ngọc Thạch) is a ${profile.title.en} from Vietnam and a ${school.end.slice(0, 4)} ${school.degree.en.replace('Bachelor of ', '')} graduate of ${school.school}: a full-stack developer with a backend focus who builds web and mobile products, RAG chatbots and n8n automations. English pages are at the root; Vietnamese pages are under /vi.`,
+    `> ${profile.name} (Nguyễn Ngọc Thạch), known online as nnthach (GitHub, LinkedIn and this domain), is a ${profile.title.en} from Vietnam and a ${school.end.slice(0, 4)} ${school.degree.en.replace('Bachelor of ', '')} graduate of ${school.school}: a full-stack developer with a backend focus who builds web and mobile products, RAG chatbots and n8n automations. English pages are at the root; Vietnamese pages are under /vi.`,
     '## Pages',
     [
       `- [About](${page('')}): who Thach is, what he works on, skills and quick answers`,

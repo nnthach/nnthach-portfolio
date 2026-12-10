@@ -7,6 +7,9 @@ describe('llms.txt', () => {
   it('starts with the llms.txt title and summary', () => {
     expect(txt).toMatch(/^# Nguyen Ngoc Thach\n\n> /);
   });
+  it('says in the summary that the handle nnthach is Thach', () => {
+    expect(txt.split('\n\n')[1]).toContain('known online as nnthach');
+  });
   it('links every project page and the key pages', () => {
     for (const path of ['/resume', '/projects', '/contact', '/vi', '/projects/ecommerce-bakery', '/projects/buddy-verse']) expect(txt).toContain(`(${SITE_URL}${path})`);
   });

@@ -53,7 +53,7 @@ export function profileJsonLd(locale: Locale) {
         '@type': 'Person',
         '@id': PERSON_ID,
         name: profile.name,
-        alternateName: ['Nguyễn Ngọc Thạch', 'Thach Nguyen'],
+        alternateName: ['Nguyễn Ngọc Thạch', 'Thach Nguyen', 'nnthach'],
         url: SITE_URL,
         image: SITE_URL + profile.avatar,
         jobTitle: l(profile.title, locale),

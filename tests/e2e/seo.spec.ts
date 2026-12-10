@@ -102,3 +102,12 @@ test('old vercel.app host 308s to the custom domain, keeping the path', async ({
   const own = await request.get('/resume', { maxRedirects: 0 }); // any other host is untouched, so no loop
   expect(own.status()).toBe(200);
 });
+
+test('home meta description names the nnthach handle in both locales', async ({ page }) => {
+  for (const path of ['/', '/vi']) {
+    await page.goto(path);
+    const d = (await page.locator('meta[name="description"]').getAttribute('content')) ?? '';
+    expect(d, path).toContain('(nnthach)');
+    expect(d.length, path).toBeLessThanOrEqual(160);
+  }
+});
