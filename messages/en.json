@@ -71,6 +71,7 @@
   "contact": {
     "title": "Contact",
     "intro": "Have a project, a role, or an idea? Send me a message and I'll get back to you.",
+    "emailLine": "You can also email Nguyen Ngoc Thach, a Software Engineer in Vietnam, directly at <email>{address}</email>.",
     "formTitle": "Contact Form",
     "optional": "(optional)",
     "send": "Send Message",

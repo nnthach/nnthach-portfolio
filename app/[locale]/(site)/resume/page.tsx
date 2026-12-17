@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { pageJsonLd, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Briefcase, GraduationCap } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { education } from '@/content/education';
@@ -22,6 +23,7 @@ export default async function ResumePage({ params }: PageProps<'/[locale]/resume
   const t = await getTranslations('resume');
   return (
     <>
+      <JsonLd data={pageJsonLd('ProfilePage', locale, '/resume')} />
       <PageHeader title={t('title')} />
 
       <Timeline icon={<GraduationCap size={18} aria-hidden />} title={t('education')}>

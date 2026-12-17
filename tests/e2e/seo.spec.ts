@@ -111,3 +111,14 @@ test('home meta description names the nnthach handle in both locales', async ({ 
     expect(d.length, path).toBeLessThanOrEqual(160);
   }
 });
+
+test('every inner page ships JSON-LD tied to the same Person', async ({ request }) => {
+  const cases: [string, string][] = [['/resume', 'ProfilePage'], ['/projects', 'CollectionPage'], ['/projects/artle-bakeshop', 'CreativeWork'], ['/vi/projects/toyshelf', 'CreativeWork'], ['/contact', 'ContactPage']];
+  for (const [path, type] of cases) {
+    const html = await (await request.get(path)).text();
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1] ?? '');
+    expect(blocks.length, path).toBe(1);
+    expect(blocks[0], path).toContain(`"@type":"${type}"`);
+    expect(blocks[0], path).toContain('/#person');
+  }
+});

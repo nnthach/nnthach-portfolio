@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
 import { education } from '@/content/education';
+import { techRegistry } from '@/content/registry';
+import type { Project } from '@/content/types';
 import { profile } from '@/content/profile';
 import { defaultLocale, locales, type Locale } from '@/i18n/config';
 import { l } from '@/lib/l10n';
+import { getProjects } from '@/lib/projects';
 import { SITE_URL } from '@/lib/site';
 
 const url = (locale: Locale, path: string) => SITE_URL + (locale === defaultLocale ? '' : `/${locale}`) + path;
@@ -88,3 +91,59 @@ export function profileJsonLd(locale: Locale) {
 
 export const sitePaths = ['', '/resume', '/projects', '/contact'];
 export const localeUrl = url;
+
+const graph = (...nodes: Record<string, unknown>[]) => ({ '@context': 'https://schema.org', '@graph': nodes });
+
+/** Resume (ProfilePage) and Contact (ContactPage): a page node that points at the one Person. */
+export function pageJsonLd(type: 'ProfilePage' | 'ContactPage', locale: Locale, path: string) {
+  const link = type === 'ProfilePage' ? { mainEntity: { '@id': PERSON_ID } } : { about: { '@id': PERSON_ID } };
+  return graph({ '@type': type, '@id': `${url(locale, path)}#webpage`, url: url(locale, path), inLanguage: locale, isPartOf: { '@id': WEBSITE_ID }, ...link });
+}
+
+/** /projects: a CollectionPage whose ItemList names every project page in display order. */
+export function collectionJsonLd(locale: Locale) {
+  return graph({
+    '@type': 'CollectionPage',
+    '@id': `${url(locale, '/projects')}#webpage`,
+    url: url(locale, '/projects'),
+    inLanguage: locale,
+    isPartOf: { '@id': WEBSITE_ID },
+    about: { '@id': PERSON_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: getProjects().map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.title, url: url(locale, `/projects/${p.slug}`) })),
+    },
+  });
+}
+
+/** A project page: the work itself, credited honestly (team projects list Thach as a contributor), plus breadcrumbs. */
+export function projectJsonLd(p: Project, locale: Locale) {
+  const page = url(locale, `/projects/${p.slug}`);
+  const credit = p.type === 'team' ? { contributor: { '@id': PERSON_ID } } : { creator: { '@id': PERSON_ID } };
+  return graph(
+    { '@type': 'WebPage', '@id': `${page}#webpage`, url: page, name: p.title, inLanguage: locale, isPartOf: { '@id': WEBSITE_ID }, about: { '@id': `${page}#project` }, breadcrumb: { '@id': `${page}#breadcrumb` } },
+    {
+      '@type': 'CreativeWork',
+      '@id': `${page}#project`,
+      name: p.title,
+      description: l(p.cardLine, locale),
+      abstract: l(p.problem, locale),
+      ...credit,
+      ...(p.links.live ? { url: p.links.live } : {}),
+      ...(p.links.github ? { codeRepository: p.links.github } : {}),
+      ...(p.image ? { image: SITE_URL + p.image } : {}),
+      keywords: p.stack.map((k) => techRegistry[k].label).join(', '),
+      inLanguage: locale,
+      mainEntityOfPage: { '@id': `${page}#webpage` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${page}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: profile.name, item: url(locale, '') },
+        { '@type': 'ListItem', position: 2, name: locale === 'vi' ? 'Dự án' : 'Projects', item: url(locale, '/projects') },
+        { '@type': 'ListItem', position: 3, name: p.title, item: page },
+      ],
+    },
+  );
+}

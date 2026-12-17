@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { pageMetadata, profileJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { about, services } from '@/content/about';
 import { profile } from '@/content/profile';
@@ -25,7 +26,7 @@ export default async function AboutPage({ params }: PageProps<'/[locale]'>) {
   return (
     <>
       {/* JSON-LD is our own static data; escape < so it can't close the script tag */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd(locale)).replace(/</g, '\\u003c') }} />
+      <JsonLd data={profileJsonLd(locale)} />
       <PageHeader title={t('title')} />
       <div className="space-y-4 text-muted">
         {l(about.intro, locale).split('\n\n').map((p) => <p key={p}>{p}</p>)}

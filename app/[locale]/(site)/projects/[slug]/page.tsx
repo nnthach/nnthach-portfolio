@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { pageMetadata, projectJsonLd } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -39,6 +40,7 @@ export default async function ProjectPage({ params }: PageProps<'/[locale]/proje
 
   return (
     <article>
+      <JsonLd data={projectJsonLd(project, locale)} />
       <Link href="/projects" className="group mb-6 inline-flex items-center gap-1.5 text-sm text-muted hover:text-accent">
         <ArrowLeft size={14} aria-hidden className="transition-transform duration-200 group-hover:-translate-x-1 motion-reduce:transform-none" /> {t('back')}
       </Link>

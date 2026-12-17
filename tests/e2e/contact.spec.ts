@@ -50,3 +50,16 @@ test('no quick-contact row (sidebar has them) and hidden honeypot', async ({ pag
   await expect(trap).toHaveAttribute('tabindex', '-1');
   await expect(trap).toHaveAttribute('autocomplete', 'off');
 });
+
+test('contact page says in plain text who the email belongs to (EN and VI)', async ({ page }) => {
+  const cases = [
+    { path: '/contact', text: 'You can also email Nguyen Ngoc Thach, a Software Engineer in Vietnam, directly at nguyenngocthach2301@gmail.com.' },
+    { path: '/vi/contact', text: 'Bạn cũng có thể email trực tiếp cho Nguyễn Ngọc Thạch, Software Engineer tại Việt Nam, qua nguyenngocthach2301@gmail.com.' },
+  ];
+  for (const { path, text } of cases) {
+    await page.goto(path);
+    const main = page.getByRole('main');
+    await expect(main.getByText(text, { exact: true })).toBeVisible();
+    await expect(main.getByRole('link', { name: 'nguyenngocthach2301@gmail.com' })).toHaveAttribute('href', 'mailto:nguyenngocthach2301@gmail.com');
+  }
+});

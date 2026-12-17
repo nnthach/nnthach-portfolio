@@ -1,6 +1,7 @@
 import type { Locale } from '@/i18n/config';
 import type { Metadata } from 'next';
-import { pageMetadata } from '@/lib/seo';
+import { collectionJsonLd, pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/seo/JsonLd';
 import { Suspense } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -18,6 +19,7 @@ export default async function PortfolioPage({ params }: PageProps<'/[locale]/pro
   const t = await getTranslations('portfolio');
   return (
     <>
+      <JsonLd data={collectionJsonLd(locale as Locale)} />
       <PageHeader title={t('title')} />
       {/* searchParams are read on the client so the page stays static; the fallback puts the unfiltered grid in the HTML */}
       <Suspense fallback={<PortfolioGrid filter="all" />}><PortfolioGridFromUrl /></Suspense>

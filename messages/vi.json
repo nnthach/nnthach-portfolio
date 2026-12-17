@@ -71,6 +71,7 @@
   "contact": {
     "title": "Liên hệ",
     "intro": "Bạn có dự án, vị trí tuyển dụng hay ý tưởng? Hãy gửi tin nhắn, mình sẽ phản hồi sớm.",
+    "emailLine": "Bạn cũng có thể email trực tiếp cho Nguyễn Ngọc Thạch, Software Engineer tại Việt Nam, qua <email>{address}</email>.",
     "formTitle": "Gửi tin nhắn",
     "optional": "(không bắt buộc)",
     "send": "Gửi tin nhắn",
